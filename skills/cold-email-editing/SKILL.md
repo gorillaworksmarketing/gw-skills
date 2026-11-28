@@ -13,7 +13,7 @@ description: >-
 # Cold email editing
 Spec: blueprints/cold-email.md; guide v3.22 §0. Apply `gw-brand-guidelines`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`. Never send.
 Work only the named industry (currently Roofing), plus 12b backfill. **Roles:** edit both writers' rows (Claude (Replit), Grok Bot); never change Copywriter or Email Copy.
-**Preflight:** if `NOTION_API_KEY` is unset, fall back per `notion-shared-rate-limit` and report (`api-issue-handling`); Brennan restores it. On that fallback, use view mode, not SQL or rows; core edit queue first; defer the rest and report (`notion-shared-rate-limit`). Before card OCR: `command -v tesseract` or `sudo apt-get install -y tesseract-ocr`.
+**Preflight:** if `NOTION_API_KEY` is unset, fall back per `notion-shared-rate-limit` and report (`api-issue-handling`); Brennan restores it. On that fallback, core edit queue first; defer the rest and report (`usage_limit_reached`). View mode untested (blueprint). Before card OCR: `command -v tesseract` or `sudo apt-get install -y tesseract-ocr`.
 **Data source IDs:** copy from guide 12b; never retype. On `data_source_not_found`, re-copy the ID before reporting.
 ## Pass 1: hard fails (blueprint)
 - Any `cold-email-copy` slot or hard rule broken.
