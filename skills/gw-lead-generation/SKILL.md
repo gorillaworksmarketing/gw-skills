@@ -29,6 +29,8 @@ Detail: blueprints/lead-generation.md. Never cite vendor stats. Apply `gw-brand-
 15. **Nurture:** "not now" and signups go to `gw-email-marketing`.
 16. **Mindset (internal only):** focus, consistency, persistence.
 
+For cold email, lead sources for now are Google Maps and website scrapes only (`cold-email-lead-research`). Cadence is email 1 plus one day-3 follow-up (`cold-email-copy`).
+
 ## Test and measure
 - Hypothesis first: "Because [evidence], we believe [change] will cause [outcome] for [segment]; we'll know when [metric] moves." One variable, a full cycle, no peeking.
 - Rank by ICE. Small numbers show only big swings: offers first; never call a winner on a tiny sample.

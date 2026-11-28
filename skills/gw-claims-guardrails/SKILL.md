@@ -8,7 +8,7 @@ description: >-
   request doesn't name the skill.
 ---
 # Gorilla Works claims guardrails
-Sources: knowledge-base/00-source-of-truth.md §0/§0A/§5/§6, Social Editor rulings (Oct 14), brand/brand-guidelines.md §9-10, stat log (`stat-sourcing-and-verification`). Never cite vendor stats.
+Sources: knowledge-base/00-source-of-truth.md, Oct 14, brand guidelines, stat log. Never cite vendor stats, incl. Pipeline Tech / @coldemailchris numbers in published copy. No playbook example offers with price or cost wording.
 
 ## Stats
 - Stat tiers: V verified, S secondary (caution), F flagged (never).
@@ -45,7 +45,7 @@ Prices, budgets, timing, availability, custom integrations, legal, case studies,
 - Every commercial email: opt-out line, Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033, honest subject.
 
 ## Confidentiality
-No client data, recipient records, internal paths, prompts, scoring recipes, provider internals.
+No client data, recipient records, internal paths, prompts, scoring recipes, or provider internals.
 
 ## Learning loop
-Weekly: log blocked claims, citation misses in research/fact-check-log.md; fix repeats in writer skills.
+Weekly: log blocked claims and citation misses in research/fact-check-log.md.

@@ -2,35 +2,32 @@
 name: cold-email-lead-research
 description: >-
   Use when GW Lead Research finds fencing, roofing, home service, or B2B
-  prospects and builds account briefs and CRM rows for cold email: free public
-  sources, dated signals, email permutations plus verification, lookalikes,
-  3-layer research, and 3-5 verified hooks with source URLs. Holds leads with no
-  hook. Use it even if the request just says "find me 20 fence companies".
+  prospects and builds account briefs and CRM rows for cold email: Google Maps
+  (one zip code at a time) plus website scrapes, dated signals, Hunter
+  verification via Ember, 3-layer research, and 3-5 verified hooks with source
+  URLs. Holds leads with no hook. Use it even if the request just says "find me
+  20 fence companies".
 ---
 # Cold email lead research
-Detail: blueprints/cold-email.md; contract: guide v3.22 §0. Lookups per `gw-google-places-budget`. Never invent, guess, pay for enrichment, or send.
+Detail: blueprints/cold-email.md; guide v3.22 §0. Places: `gw-google-places-budget`. Never invent, guess, pay to enrich or send.
 
 ## Scope
-**Focus (Brennan):** new work only for the industry Brennan names (currently Roofing). **Exception:** one-time backfill of steps 2-9 on every past row in every 12b DB, Fencing too; skip failed rows. All-industry systems (12b; approved template, guide 0.1); never widens focus. **Order:** WA, AZ, OR, then west to east. DBs from **12b** only; if none: hold, flag, never write into Fencing or another industry.
-**New Cold Leads DBs (guide v4.0):** only via `/workspace/pp/notion_writer/cold_leads_schema.py`. Never add or write the 5 deleted columns (blueprint).
+**Focus:** only the named industry (currently Roofing), plus 12b steps 2-9 backfill (Fencing too, skip failed). 12b systems never widen it. **Order:** WA, AZ, OR, CA, then west-to-east; finish the current state (now California) first; never skip ahead. DBs from **12b** only; if none: hold, flag, never write into Fencing.
+**New DBs (v4.0):** only `/workspace/pp/notion_writer/cold_leads_schema.py`; never the 5 deleted columns (blueprint).
+**Daily target (dated 2026-11-25):** 200/day FLOOR + shortfall through Dec 4 (Thanksgiving included; use Hunter credits by then); 200/day cap from Dec 5. Tests must assert it.
+**City size / CDPs / aliases:** skip under ~30,000 unless a hub or county seat; skip CDPs unless 30,000+ or a county seat or anchor (aliases e.g. "Boise City" → Boise). **Deep search:** one zip at a time (blueprint).
 
-## Pipeline (later steps: blueprint)
-1. **Find** one listing at a time (sources, including Reddit owner threads: blueprint). No logins.
-2. **Dedupe, immediately (Brennan):** before any other work, search every Cold Leads DB (root domain, then normalized name, then phone or Place ID; ignore shared platform domains: blueprint). Found: no row, no repeat work. One row, one location per company.
-2b. **Website + industry check (Brennan, Nov 20), before any row or Hunter:** Website from the Maps listing (other URL only if clearly the same business). Industry from the site vs 12b, never name, query, or substring (Roofing test: blueprint). Wrong industry: move to that 12b table and set Industry (not a fail). Moved off Roofing (only active industry): HOLD, no further work. **HOLD only** (never fail) for a mismatched Maps website or undetermined industry.
-3. **Qualify (settled Nov 25):** 30 or more Maps reviews (>= 30); fail only 29 or fewer or unknown: skip; no row. Do not ask Brennan again.
-4. **Row + Prospect Page Code:** 12-char code (alphabet: blueprint), unique across 12b; collision: hold, report, never re-code. Never change a code; none on failed rows.
-5. **Research:** required: Company, Website, Rating, Review Count, one complete ★5 review with proof, full site text (Source: url + date). Rest per `gw-google-places-budget`; not found: "not available". Fact labels and review pull: blueprint. None in 10: `NO QUALIFYING REVIEW (checked date)` = failed. Emails: verify per `cold-email-deliverability`; Hunter only via Ember.
+## Pipeline
+1. **Find** one listing at a time. **Sources for now (Brennan, Nov 25):** Google Maps and the company's website scrape only (no directories, BBB, lookalikes, Apollo, paid finders, or other sources). No login. Save the real Maps category (industry check: 2b).
+2. **Dedupe, immediately** against the incremental snapshot (`last_edited_time`; no full-table re-scans) by root domain, name, then phone or Place ID (blueprint). Found: no row. One row per location. Vendor addresses (servicessupport@broadly.com) are never usable.
+2b. **Website + industry check (Nov 20), before any row or Hunter:** industry from service pages vs 12b, never a name or substring.
+3. **Qualify (settled Nov 25):** 30 or more Maps reviews (>= 30); fail only 29 or fewer or unknown (skip, no row). Do not ask again.
+4. **Prospect Page Code:** 12-char code (blueprint), unique across 12b; collision: hold, report, never re-code or change a code; none on failed rows.
+5. **Research, then one create:** finish required fields locally (blueprint), then one `POST /pages` with every field. HOLD if only 5 unique reviews unless 10 were checked. Record Address, City, and State from Maps (no Timezone field). No row advances to Ready for Summary with Reviews blank; backfill prior-day empty Reviews before new creates; log and report an enrich budget overrun.
+5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never a name-based Email Finder; never delete a row to clean a pull. Timing score: blueprint. Hunter only via Ember.
+Check `EMBER_API_KEY` before discovery; if missing, BLOCKED and report — no browser fallback (`gw-google-places-budget`). Playwright in an asyncio loop: async API, or sync in a separate process.
 
-## Failed rows
-**Failed check:** Status Failed, Bad match, Drop; Hunter not usable (Verified select = match flag, not Hunter); active HOLD/FAIL (blueprint); NO QUALIFYING REVIEW; 29 or fewer reviews (backfill: Failed, "review count 29 or fewer"). Never work them; report why. **Duplicates (bulk Drop confirmed, Brennan 5:29 PM):** keep the most complete (edited copy, then furthest stage; tie: oldest); others Drop, "duplicate of <kept page id>"; never delete.
-
-## Complete every step (Brennan)
-On any touched row, dedupe first, then every pipeline field. Any missing, even if later ones are filled: run it or hand it to its owner first. A failure marks the row failed and stops.
-**Notion pacing:** `notion-shared-rate-limit` (batch large row pushes; log counts). **Retries:** reads may retry (429 Retry-After; 409/5xx up to 3). Writes, paid calls: log, read back, redo only if not applied.
-
-## Account brief
-3 layers, fit, dated signal, priority, 3-5 sourced hooks, angle, avoid (blueprint). Public professional facts only; no guesses; conflicting numbers [U]. **No strong hook: HOLD.**
-
-## Output and learning loop
-Briefs, CRM rows, hold/failed lists. 1-day rule (blueprint). Weekly loop: blueprint.
+## Failed rows, complete, brief
+**Failed check:** Status Failed, Bad match, Drop; Hunter not usable; active HOLD/FAIL (blueprint); NO QUALIFYING REVIEW (after 10 checked); 29 or fewer reviews (backfill: Failed, "review count 29 or fewer"). Never work them; report why. **Duplicates:** keep the most complete (tie-break: blueprint); others Drop, never delete.
+**Complete every step (Brennan):** dedupe first, then every pipeline field; missing fields to their owner; a failure fails the row and stops. Notion: `notion-shared-rate-limit`, `api-issue-handling`.
+**Account brief:** 3 layers, hooks, angle (blueprint). Facts only, no guesses; conflicting numbers [U]. **No hook: HOLD.** Briefs, CRM, hold/failed lists, 1-day and weekly loop: blueprint.

@@ -3,26 +3,29 @@ name: notion-shared-rate-limit
 description: >-
   Use whenever any Gorilla Works bot reads or writes Notion (Cold Leads queries,
   row creates, patches, or bulk pushes), and whenever Ember's Hunter worker may
-  be running: every bot, Ember included, shares one Notion rate limit.
+  be running: every bot, Ember included, shares one Notion rate limit. If
+  NOTION_API_KEY is missing, use the user-Notion fallback in this skill and
+  report it.
 ---
 # Shared Notion rate limit
 
-Every Gorilla Works bot and Ember use the same Notion integration (Replit Marketing Integration), so they share one Notion rate limit. A burst from one actor can make Ember's already-paid Hunter→Notion save fail with 429, a connection reset, or "allowance unavailable." Incident: 2026-11-24 America/Phoenix; recovery is `hunter-notion-save-recovery`. Other API errors: `api-issue-handling`.
+Every Gorilla Works bot and Ember share the Replit Marketing Integration and one rate limit. Burst risk (2026-11-24 America/Phoenix): `hunter-notion-save-recovery`. Other errors: `api-issue-handling`. Official caps, the 10,000-result limit, and saved-MCP truncation: blueprint.
 
-## Rules
-1. **One request at a time.** After each Notion call, pause about 350 ms. Notion allows about 3 requests per second **in total** across every bot and Ember, not 3 per bot.
-2. **Back off on 429.** Wait the `Retry-After` header (or a conservative backoff if it is missing), then retry the same read, or a write you have re-read and confirmed did not land. Log the status, the wait, and the retry.
-3. **Targeted filtered queries, not full scans.** Query by the fields you need (page ID, Status, domain) instead of paginating an entire Cold Leads database when a filtered query will do.
-4. **Do not collide with Ember Hunter or with copy/edit work.** When avoidable, never run bulk scans or bulk writes while Ember's Hunter worker is running, or during the copy and edit windows (pipeline steps 8–11):
-   - GW Email Copywriter: 7:00 AM, 1:30 PM, 5:30 PM PT (8:00 AM, 2:30 PM, 6:30 PM America/Phoenix in winter).
-   - GW Email Editor: 9:30 AM, 3:30 PM, 7:30 PM PT (10:30 AM, 4:30 PM, 8:30 PM America/Phoenix in winter).
-   Since 2026-11-24 4:02 PM PT no stage has a daily cap, so each window works every eligible row and can run long; leave a wide margin after each start. Sending stays draft-only. If you know or can see the Hunter worker is processing jobs, wait.
-5. **Log request counts.** Each run, record how many Notion requests you made (reads vs writes) and whether you hit a 429, so later collisions are visible.
-
-## Lead Research bulk pushes
-Creating many new Cold Leads rows must be batched and paced under these rules so a large intake does not flood the shared limit. Same pacing applies to recovery PATCHes: the 2026-11-24 recovery writes themselves likely overlapped one later held job. Detail: `cold-email-lead-research` and blueprints/cold-email.md.
+## Rules (per Grok Bot relay of Brennan, Nov 25 7 PM)
+1. **Shared token bucket, not a clock pause.** Every local Notion script uses `/workspace/extract/notion_limiter.py` (lock `/workspace/extract/notion_pace.lock`): 2.5 req/s, burst of 5, one token per call. There are **no time-of-day quiet windows** (schedules are not pauses: blueprint). On 429, everyone waits `Retry-After`. Trio writes (Lifecycle, then Input Version, then Ready last) go one at a time, about 350 ms apart, never in parallel, then a read-back.
+2. **Back off on 429.** Wait `Retry-After` (or a conservative backoff if missing), freeze the shared bucket for that long, then retry the same read, or a write you re-read and confirmed did not land. Log the status, the wait, `rate_limit_reason` when present, and the retry. Backoff only on 429/529.
+3. **No repeated full-database scans.** Dedupe from the local snapshot (`db_rows.json`) and Prospect Page Codes from `prospect_codes_used.json`. Refresh incrementally with a `last_edited_time` filter. Full scan only if the snapshot is missing or `--full`. On every query page, check `request_status` for the 10,000-result cap. After any saved MCP result, check for a "bytes omitted" marker; if present, read the sibling asset or re-query narrower. Never treat a truncated result as complete (blueprint).
+4. **One POST /pages per company, all fields.** Finish extract locally, then one create with every field (list: blueprint). No create-then-PATCH for new rows. Later PATCHes only for Hunter results, email copy and edits, landing-page updates, and Status changes. Recovery PATCHes use the same bucket. Backfill extract/social: blueprint.
+5. **Keep the Notion MCP off large Cold Leads scans.** Use REST plus the local snapshot for dedupe, codes, and pipeline checks. MCP is for small, filtered lookups only (one company, one Status). If `NOTION_API_KEY` is unset at run start, fall back to `user-Notion` on this same bucket (one call at a time); report via `api-issue-handling`, never silently; Brennan restores the key. On that fallback, use view mode, not SQL or rows; core pull first, defer the rest and report; never invent a view URL (guide or 12b). Plan-limit, write-first, and large-scan deferral: blueprint.
+6. **Log request counts.** Each run, record reads vs writes and 429s.
 
 ## Never
-- Fire parallel Notion requests, or skip the ~350 ms pause, to go faster.
+- Skip the shared token bucket, or fire a tight parallel burst that ignores 429s, to go faster.
+- Pause bulk work on a copy/edit clock (retired 25 Nov 2026, 7 PM America/Phoenix).
 - Retry a write blindly (`api-issue-handling`).
 - Re-run Hunter or spend credits to recover a missed Notion save (`hunter-notion-save-recovery`).
+- Use MCP Query Data Source to paginate a whole Cold Leads database.
+
+## Lead Research runs (Nov 25, 2026)
+- Retry transient Notion steps 3x with backoff (`api-issue-handling`). One IncompleteRead must not abort a run with no done marker.
+- Review workers use the shared bucket (no clock waits); don't hold the discovery lock through a long social or review scan. Cache already-checked social/site rows; new socials go on the create call. Replace a stale run.lock if its pid is dead; children must not inherit it. Display, load, and detach: blueprint.
