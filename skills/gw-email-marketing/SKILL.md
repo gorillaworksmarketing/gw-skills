@@ -30,7 +30,7 @@ An owner who said "not now" or signed up is worth ten strangers, and stays warm 
 Sequence header (name, trigger, goal, timing, exits, segment), then per email: subject plus challenger, preheader, body, CTA with UTM, P.S., send day. Then to the Editor.
 
 ## Measure
-Replies and demo signups by UTM decide; unsubscribes, complaints, and bounces are guardrails. Opens are not used. The list is small, so test angles and offers, not subject tweaks, and keep a small holdout on nurture when possible.
+Replies and demo signups by UTM decide; unsubscribes, complaints, and bounces are guardrails. Open tracking stays off (pixels hurt deliverability); do not record or judge on open rate. Keep reply-rate tracking. The list is small, so test angles and offers, not subject tweaks, and keep a small holdout on nurture when possible.
 
 ## Learning loop
 Weekly with GW Analytics per the blueprint loop. Log changes in its changelog.
