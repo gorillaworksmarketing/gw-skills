@@ -27,13 +27,13 @@ If a path misses a field, fill it from the other path or the site. A row is comp
 
 ## Order of lookups
 1. **Places first.** While `freeRemaining > 0`, use `POST /places/search` (one page of up to 20 businesses = 1 credit; fields: blueprint). `GET /places/{placeId}` only when it adds a field and credits allow.
-2. Max value per credit: full pages of qualifying businesses (trade plus zip, >= 30 reviews; settled Nov 25). Deep search is one zip at a time (`cold-email-lead-research`); exhaust a zip before the next; never re-search an exhausted zip or variant. Zip-level credit pacing: blueprint.
+2. Max value per credit: full pages of qualifying businesses (trade plus zip, >= 30 reviews; settled Nov 25). Deep search is one zip at a time (`cold-email-lead-research`); exhaust a zip before the next; never re-search an exhausted zip or variant.
 3. **Browser second:** signed-out Maps scrape only after `/places/status` shows `freeRemaining` is 0; log the reason. A missing `EMBER_API_KEY` is a blocker, not scrape permission (not "Ember down or unauthorized").
 4. Browser use where Places can't do the job (review screenshots, missing fields, reviews past 5) is not a fallback.
 
 ## Never go over
 - Before each billed call, check it fits `freeRemaining`; never go past the free limit; respect perMinuteLimit.
-- Never retry a failed or timed-out Places call (a failure still uses a credit): log it, read back `/places/status` and the ledger. Only free reads (`/places/status`) may retry (429 Retry-After; 409/5xx up to 3).
+- Never retry a failed or timed-out Places call (a failure still uses a credit) and do not switch to the browser: log it, read back `/places/status` and the ledger. Only free reads (`/places/status`) may retry (429 Retry-After; 409/5xx up to 3).
 - Over the free limit: tell Brennan right away (usage vs. limit) and stop billed calls.
 - A guard that declines a billed call because the free cap is reached is not an API error: log "free cap reached, no billed call", not an outage (`api-issue-handling`).
 
