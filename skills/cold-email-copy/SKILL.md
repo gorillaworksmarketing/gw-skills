@@ -16,7 +16,7 @@ One job: a click to the company's personal page. No call booking, "reply yes", o
 Brief from lead research. **No hook: hold, say why.** DBs from **12b**, no hardcoded IDs. Draft only for the named industry (currently Roofing), plus 12b backfill. Missing 12b email template: hold only that industry's rows; flag once.
 **Roles (guide 0.8):** write only where Copywriter = Grok Bot; never touch Claude (Replit) originals. Editor edits both.
 **Complete every step (Brennan):** dedupe first, then every pipeline field; missing research, Reviews, count, code, or Hunter goes to its owner first. Blank Reviews: hold, do not draft. Never on a failed row; a failure fails the row and stops.
-**Preflight:** if `NOTION_API_KEY` is unset, fall back per `notion-shared-rate-limit` and report (`api-issue-handling`); Brennan restores it. On that fallback, use view mode, not SQL or rows; core draft pull, then Hunter-fail; defer the rest and report; never invent a view URL (guide or 12b).
+**Preflight:** if `NOTION_API_KEY` is unset, fall back per `notion-shared-rate-limit` and report (`api-issue-handling`); Brennan restores it. On that fallback, core draft pull, then Hunter-fail; defer the rest and report (SQL/rows can hit `usage_limit_reached`). View mode untested (blueprint).
 ## Slots
 **Email Copy**, plain text, one labeled line per slot, in order:
 1. **Subject:** short, with the company name. No fake Re:, urgency, or pitch words.
