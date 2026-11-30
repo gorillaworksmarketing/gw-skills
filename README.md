@@ -39,6 +39,7 @@ The shared private skill library for Gorilla Works Marketing's GW bots. Bots sho
 | [hunter-notion-save-recovery](skills/hunter-notion-save-recovery/SKILL.md) | >- |
 | [link-building](skills/link-building/SKILL.md) | >- |
 | [longform-seo-article](skills/longform-seo-article/SKILL.md) | >- |
+| [never-ask-for-connected-credentials](skills/never-ask-for-connected-credentials/SKILL.md) | >- |
 | [notion-shared-rate-limit](skills/notion-shared-rate-limit/SKILL.md) | >- |
 | [reddit-comment](skills/reddit-comment/SKILL.md) | >- |
 | [social-platform-research-brief](skills/social-platform-research-brief/SKILL.md) | >- |
