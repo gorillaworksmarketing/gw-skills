@@ -13,25 +13,25 @@ description: >-
 # Cold email editing
 Spec: blueprints/cold-email.md; guide v3.22 §0. Apply `gw-brand-guidelines`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`. Never send.
 Work only the named industry (currently Roofing), plus 12b backfill. **Roles:** edit both writers' rows (Claude (Replit), Grok Bot); never change Copywriter or Email Copy.
-**Preflight:** if `NOTION_API_KEY` is unset, fall back per `notion-shared-rate-limit` and report (`api-issue-handling`); Brennan restores it. On that fallback, core edit queue first; defer the rest and report (`usage_limit_reached`). View mode untested (blueprint). Before card OCR: `command -v tesseract` or `sudo apt-get install -y tesseract-ocr`.
+**Preflight:** Notion and filtered REST: `api-access-guide`. Never ask Brennan for a Notion key (`never-ask-for-connected-credentials`). All-fail: Skill Builder and Grok Bot. Fallback: core edit queue first; defer and report the rest. Filter Status and Landing Page Status with `select`, never `status`. View untested. OCR: `command -v tesseract || (sudo apt-get update && sudo apt-get install -y tesseract-ocr)`.
 **Data source IDs:** copy from guide 12b; never retype. On `data_source_not_found`, re-copy the ID before reporting.
 ## Pass 1: hard fails (blueprint)
 - Any `cold-email-copy` slot or hard rule broken.
 - **Review quote** not word for word with its screenshot, listing name not the company, "…" text, or over 20 words (count mechanically).
-- Unsourced/wrong fact, guarantees, ROI, unapproved claims (write `[NEED: ...]`); `brand_check.py --channel cold-email` fail.
+- Unsourced/wrong fact, guarantees, ROI, unapproved claims (`[NEED: ...]`); `brand_check.py --channel cold-email` fail.
 - Status = Send, fields beyond the handoff list, no claim table. Generic drafts go back with a note.
-- AI first-line personalization; more than one follow-up or a non-day-3 follow-up; an open-tracking pixel in the copy.
+- AI first-line personalization; more than one follow-up or a non-day-3 follow-up; an open-tracking pixel.
 ## Pass 2-4
-Sweeps, panel, and retry (blueprint): all 7+, avg 8+; explain lowest. Max 2 rewrites, then send Brennan all versions.
+Sweeps, panel, retry (blueprint): all 7+, avg 8+; explain lowest. Max 2 rewrites, then send Brennan all versions.
 ## Final copy and handoff
 **Edited Email Copy**, same layout, own Subject (never pair originals). Re-read the row before a write. In order:
 1. **Outreach Email:** one Hunter usable address (Verified, valid, deliverable, `accept_all` false; per-check if present, else top-level; not disposable). Other address rules: blueprint. None: failed, reason in Editor Notes; keep copy.
 2. **Lifecycle Stage** = website, then **Landing Page Input Version** +1 only on first handoff, changed inputs, or Brennan's rebuild ask (blueprint).
 3. **Landing Page Status = Ready** LAST: final edit, usable email, code, no active hold, 12b template approved. Ready only hands the row to Ember's page builder; not a send, publish or approval. MISSING (e.g. Fencing): Outreach Email only; flag once per industry.
-Trio writes go one at a time, about 350 ms apart, never in parallel, in the order above, then a read-back.
+Trio writes one at a time, ~350 ms apart, never in parallel, in that order, then a read-back.
 Status stays Editing; Ready never permits a send. Never bulk-Ready. Never write landing-page output fields or Send (list: blueprint); never reset Uncertain to Ready or rebuild a live page.
 ## Failed rows, steps, stalls
-**Failed check:** Status Failed, Bad match, Drop (duplicates too; flag any you notice); Hunter not usable; active HOLD/FAIL in Editor Notes (syntax: blueprint); NO QUALIFYING REVIEW; blank Reviews (hold, do not edit); Review Count 29 or fewer (settled Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why.
+**Failed check:** Status Failed, Bad match, Drop (duplicates too; flag any you notice); Hunter not usable; active HOLD/FAIL (syntax: blueprint); NO QUALIFYING REVIEW; blank Reviews (hold, do not edit); 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why.
 **Complete every step (Brennan):** dedupe first; missing fields: run if yours, else hand to the owner. A failure fails the row and stops.
 **1-day rule:** edit in 1 day. Stall report (blueprint); never move Status. Grok Bot fixes them. Retries: `api-issue-handling`.
 ## Follow-ups, output, loop
