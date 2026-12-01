@@ -23,7 +23,7 @@ Brief from lead research. **No hook: hold, say why.** DBs from **12b**, no hardc
 2. **Preview:** under 90 characters.
 3. **Eyebrow:** "<Review Count> Google reviews at <Rating, 1 decimal>".
 4. **Headline:** 3-8 words, verified hook.
-5. **Review quote:** complete ★5 only (`★5 |`), word for word; never "…" text; cut only with "..."; never reword, fix typo, or merge. Max 20 words.
+5. **Review quote:** from the copied Reviews, word for word; never "…" text; cut only with "..."; never reword, fix typo, or merge. Max 20 words (pending).
 6. **Review name:** exactly as the source shows it.
 7. **Body paragraph 1:** 25-40 words: verified details, then nearby homes needing that work.
 8. **Body paragraph 2:** fixed sentence; only the short company name changes.
@@ -37,6 +37,6 @@ Brief from lead research. **No hook: hold, say why.** DBs from **12b**, no hardc
 - Chris format (blueprint): no AI first-line personalization; verified facts as variables. Roofing email 1 keeps these slots.
 - Coherence check; attach the `gw-fact-check` table.
 ## Failed rows
-**Failed check:** Status Failed, Bad match, Drop (incl. duplicates); Hunter invalid or no usable verified email; active editor HOLD/FAIL (blueprint); NO QUALIFYING REVIEW; 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why. Others: 1-day stall reports (blueprint); Grok Bot fixes.
+**Failed check:** Status Failed, Bad match, Drop (incl. duplicates); Hunter invalid or no usable verified email; active editor HOLD/FAIL (blueprint); NQR: recopy; 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why. Others: 1-day stall reports (blueprint); Grok Bot fixes.
 ## Follow-ups
 Follow-ups: one day-3 email if no reply, then stop. Skip on reply, bounce, or unsubscribe. Drafts only; never auto-send or Status = Send. No reply-handling. Day-3, Fencing, weekly loop: blueprint. Do not judge on opens.

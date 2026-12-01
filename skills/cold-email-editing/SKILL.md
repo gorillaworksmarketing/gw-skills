@@ -17,7 +17,7 @@ Work only the named industry (currently Roofing), plus 12b backfill. **Roles:** 
 **Data source IDs:** copy from guide 12b; never retype. On `data_source_not_found`, re-copy the ID before reporting.
 ## Pass 1: hard fails (blueprint)
 - Any `cold-email-copy` slot or hard rule broken.
-- **Review quote** not word for word with its screenshot, listing name not the company, "…" text, or over 20 words (count mechanically).
+- **Review quote** not word for word with its screenshot, listing name not the company, "…" text, or over 20 words (count mechanically; pending).
 - Unsourced/wrong fact, guarantees, ROI, unapproved claims (`[NEED: ...]`); `brand_check.py --channel cold-email` fail.
 - Status = Send, fields beyond the handoff list, no claim table. Generic drafts go back with a note.
 - AI first-line personalization; more than one follow-up or a non-day-3 follow-up; an open-tracking pixel.
@@ -31,7 +31,7 @@ Sweeps, panel, retry (blueprint): all 7+, avg 8+; explain lowest. Max 2 rewrites
 Trio writes one at a time, ~350 ms apart, never in parallel, in that order, then a read-back.
 Status stays Editing; Ready never permits a send. Never bulk-Ready. Never write landing-page output fields or Send (list: blueprint); never reset Uncertain to Ready or rebuild a live page.
 ## Failed rows, steps, stalls
-**Failed check:** Status Failed, Bad match, Drop (duplicates too; flag any you notice); Hunter not usable; active HOLD/FAIL (syntax: blueprint); NO QUALIFYING REVIEW; blank Reviews (hold, do not edit); 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why.
+**Failed check:** Status Failed, Bad match, Drop (duplicates too; flag any you notice); Hunter not usable; active HOLD/FAIL (syntax: blueprint); NQR: recopy; blank Reviews (hold, do not edit); 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why.
 **Complete every step (Brennan):** dedupe first; missing fields: run if yours, else hand to the owner. A failure fails the row and stops.
 **1-day rule:** edit in 1 day. Stall report (blueprint); never move Status. Grok Bot fixes them. Retries: `api-issue-handling`.
 ## Follow-ups, output, loop
