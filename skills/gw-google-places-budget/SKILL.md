@@ -13,7 +13,7 @@ Brennan's rule (Nov 13, 2026): **every month we must use all of the free Google 
 Every path (Ember Places, signed-out browser, or both) gives the same complete record:
 - Business name, Google Place ID, Maps listing URL, full address, city and state, service-area flag
 - Phone and website; rating and live review count
-- Reviews: the 5 most recent (up to 10 when needed) read in full, chosen 5-star line(s) with screenshot proof
+- Reviews: every visible review copied, up to 10 (the top 5–10 shown; 5 is fine), with screenshot proof
 - Description (Google editorial summary or Maps description), primary and other categories
 - Hours, business status, price level, photo count, attributes when Maps shows them
 - From the company's own website: every published email, extracted text, business LinkedIn and Facebook links
@@ -31,7 +31,7 @@ If a path misses a field, fill it from the other path or the site. A row is comp
 3. **Browser second:** signed-out Maps scrape only after `/places/status` shows `freeRemaining` is 0; log the reason. A missing `EMBER_API_KEY` is a blocker, not scrape permission (not "Ember down or unauthorized").
 4. Browser use where Places can't do the job (review screenshots, missing fields, reviews past 5) is not a fallback.
 
-**Review access (Dec 1):** Maps' ~5 cap (Sort/Search do nothing) is not a completed check; same if Places returns only 5. Never write NQR or Failed from that cap when the listing's count is higher — re-lookup. Fallback and 90s pacing: blueprint. Never sign in.
+**Reviews (Dec 1 3:40 PM PT):** copy every visible review, up to 10 (top 5–10 shown); 5 is fine. No filtering; review content or count never causes NQR or Failed. Search dialog is optional only if Maps shows nothing. Never sign in. (blueprint)
 
 ## Never go over
 - Before each billed call, check it fits `freeRemaining`; never go past the free limit; respect perMinuteLimit.
