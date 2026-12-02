@@ -1,42 +1,27 @@
 ---
 name: cold-email-copy
 description: >-
-  Use whenever GW Email Copywriter writes a Gorilla Works cold email: the
-  roofing landing-page email (personal page click), subject and preview,
-  follow-ups, or objection replies (roofing first, then other trades). Built on
-  Brennan's format spec, cold-email training and videos. Email only, no
-  LinkedIn. Use it even if the request just says "write the emails for these
-  leads".
+  Use whenever a Gorilla Works bot writes a cold email: the reply-first offer
+  email 1 (no link), its test arms, subject and the single day-3 follow-up.
+  Short permission-ask offer emails; the landing page and video come only after
+  a reply. Roofing first, then other trades. Email only, no LinkedIn. Use it
+  even if the request just says "write the emails for these leads".
 ---
 # Cold email copy
-Spec: blueprints/cold-email.md. Apply `gw-brand-guidelines` (`brand_check.py --channel cold-email`), `gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check`; hand to `cold-email-editing`. Brennan sends.
+Spec: blueprints/cold-email.md (landing-page email section superseded). Apply `gw-brand-guidelines` (`brand_check.py --channel cold-email`), `gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check`; hand to `cold-email-editing`.
+**Paused (Brennan, Nov 30):** write no copy until Brennan says resume.
 ## Goal
-One job: a click to the company's personal page. No call booking, "reply yes", or offer amounts. Never greeting, checklist, channel strip, signature, or footer (Ember HTML).
+Email 1 earns a **reply**. Never a link, meeting ask, or page click. Video and page are built only after a reply. **Never send an email that contains a link to anyone who has not replied (Brennan, Dec 1).** No URL, domain, `{{page_link}}`, or google.com/url wrapper in email 1 or the follow-up.
 ## Before writing
-Brief from lead research. **No hook: hold, say why.** DBs from **12b**, no hardcoded IDs. Draft only for the named industry (currently Roofing), plus 12b backfill. Missing 12b email template: hold only that industry's rows; flag once.
-**Roles (0.8):** write only where Copywriter = Grok Bot; never touch Claude (Replit) originals. Editor edits both.
-**Complete every step:** dedupe first, then every pipeline field; missing research, Reviews, count, code, or Hunter goes to its owner first. Blank Reviews: hold, do not draft. Never on a failed row; a failure fails the row and stops.
-**Preflight:** if `NOTION_API_KEY` is empty, load `/workspace/secrets/notion-api-key.txt` silently (never print it; see `api-access-guide`). When the key is available, use filtered REST through the shared limiter; `user-Notion` only if the file is missing or the key returns 401. Never ask Brennan for a Notion key (`never-ask-for-connected-credentials`). All-fail: Skill Builder and Grok Bot. Fallback: core draft pull, then Hunter-fail; defer and report the rest. View mode untested.
-## Slots
-**Email Copy**, plain text, one labeled line per slot, in order:
-1. **Subject:** short, with the company name. No fake Re:, urgency, or pitch words.
-2. **Preview:** under 90 characters.
-3. **Eyebrow:** "<Review Count> Google reviews at <Rating, 1 decimal>".
-4. **Headline:** 3-8 words, verified hook.
-5. **Review quote:** from the copied Reviews, word for word; never "…" text; cut only with "..."; never reword, fix typo, or merge. Max 20 words (pending).
-6. **Review name:** exactly as the source shows it.
-7. **Body paragraph 1:** 25-40 words: verified details, then nearby homes needing that work.
-8. **Body paragraph 2:** fixed sentence; only the short company name changes.
-9. **Proof line:** exactly `Real Great Roofing: "$90,000 in leads from just one mail drop."`, nothing added.
-10. **CTA:** `See my page -> {{page_link}}`; confirmed Ember URL only; never invent a URL; no google.com/url wrapper. Other trades: no email-1 link.
-## Hard rules
-- No price or cost wording (examples: blueprint); only the proof line has a dollar figure; review quote exempt.
-- Never "thousands of other customers".
-- No hashtags, em dashes, AI tells, clichés; grade 6-7
-- Draft only. Never Status = Send or Ember send settings. Set Editing; no other workflow field.
-- Chris format (blueprint): no AI first-line personalization; verified facts as variables. Roofing email 1 keeps these slots.
-- Coherence check; attach the `gw-fact-check` table.
-## Failed rows
-**Failed check:** Status Failed, Bad match, Drop (incl. duplicates); Hunter invalid or no usable verified email; active editor HOLD/FAIL (blueprint); NQR: recopy; 29 or fewer reviews (Nov 25: >= 30, incl. 30; do not ask again). Never work it; report why. Others: 1-day stall reports (blueprint); Grok Bot fixes.
-## Follow-ups
-Follow-ups: one day-3 email if no reply, then stop. Skip on reply, bounce, or unsubscribe. Drafts only; never auto-send or Status = Send. No reply-handling. Day-3, Fencing, weekly loop: blueprint. Do not judge on opens.
+Brief from lead research. DBs from **12b**, no hardcoded IDs. Roofing first, plus 12b backfill. Write only where Copywriter = Grok Bot; never touch Claude (Replit) originals. Dedupe first (by email, never company name), then every pipeline field; missing research, Reviews, count, code, or Hunter goes to its owner first. Blank Reviews: hold, do not draft. Never on a failed row. **Preflight:** env, then `/workspace/secrets/notion-api-key.txt`, then `user-Notion` (`api-access-guide`). Never ask Brennan for a Notion key (`never-ask-for-connected-credentials`). All-fail: Skill Builder and Grok Bot.
+## Inputs, format, and rules
+- **Offer:** approved Ember Offers & Proof only. An approved Ember offer overrides the no-price and no-offer-amount rules **for that offer only** (Brennan via Grok Bot, Dec 1 4:11 PM PT). Until it exists, only the Dec 1 video-and-page offer, claimed by replying. Never invent or reword; none: hold.
+- **Proof:** approved proof from that section only. Until it exists, only the RGR proof line (exact text in the store blueprint), nothing reworded; number-rule exempt. No other results, names, or numbers.
+- **Hook:** targeting, the offer, and one verified hook from the company's website or its copied Google reviews. No AI first-line personalization. Callout arm with no verified hook: hold it from that arm.
+- **Review quote** (if used): from the copied Reviews, word for word; never "…" text; cut only with "..."; never reword, fix typo, or merge; max 20 words (pending); name as shown.
+- **Email Copy**, in order: Subject (1–4 lowercase words, no company name); Body (one offer, one permission-ask CTA; about 30 or 60 words per the arm); optional proof P.S.; Test arm (`offer=<id>; length=<30|60>; callout=<yes|no>; cta=<id>`). Plain text, no images or links. Ember adds the opt-out and postal footer.
+- Cut: free, guaranteed, discount, click here, sign up. Permission ask, never a meeting ask. "100k" not "100,000"; "$" never touches a number except an approved Ember offer, the exact approved proof line, or a verbatim review quote. No "thousands of other customers", hashtags, em dashes, or AI tells; grade 6-7. Draft only: set Editing; never Send, schedule, activate, or mark pages Published/Building/Built. Nothing invented; attach the `gw-fact-check` table.
+- Tests: 3–5 offer versions, only the offer line changes; format tests are separate; 1,000 companies per version; judge on contacts per positive reply, never on opens. Ember drafts only.
+## Failed rows and follow-up
+**Failed check:** Status Failed, Bad match, or Drop; Hunter-verified only (no catch-all or unknown); active editor HOLD/FAIL; NQR: recopy; 29 or fewer reviews (>= 30, incl. 30). Continental US only. Never work it.
+One day-3 follow-up if no reply, then stop. Skip on reply, bounce, or unsubscribe. No link. Drafts only. No reply-handling.

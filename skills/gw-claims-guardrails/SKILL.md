@@ -25,7 +25,7 @@ Sources: knowledge-base/00-source-of-truth.md, Oct 14, brand guidelines, stat lo
 - "10 years of experience" (USA-based designers); site footer lines, exact: "The most advanced direct mail and print marketing platform. Powered by AI analytics to dominate your local market."
 - Confident real-feature descriptions (personalization, QR tracking, targeting, design/print/mail); hype and opinion.
 - Lob, Poplar: plain text, no links, lists and comparisons, never negative.
-- **Offers:** "up to $500 off your first campaign" (Oct 15) and the four cold-email test arms, worded exactly as in blueprints/cold-email.md (Oct 30, Brennan's values). Sample postcard, list preview, teardown, video: no. Anything else needs his approval.
+- **Offers:** an approved Ember offer overrides no-price/no-offer-amount for that offer only (Brennan via Grok Bot, Dec 1 4:11 PM PT). Oct 15/30 arms: blueprint. Sample postcard, list preview, teardown, video: no. Anything else needs his approval.
 
 ## Blocked (fail)
 1. Guaranteed results or ROI (response, revenue, ranks, conversions, dates).

@@ -14,8 +14,8 @@ Detail: blueprints/cold-email.md (Deliverability). Bots never send; Brennan appr
 1. **Secondary sending domain**, forwarded to the main site. hello@gorillaworksmarketing.com is never used for cold email.
 2. **SPF, DKIM, DMARC** verified (MxToolbox, Google Admin Toolbox CheckMX). Add Google Postmaster Tools.
 3. **Two mailboxes** to start; scale by adding mailboxes, **3 inboxes max per sending domain** (Brennan, Nov 25), not by raising per-inbox volume.
-4. **Content defaults:** plain text, no link or image in email 1 (roofing excepted, below), company name in the signature not hyperlinked [V6], open tracking off (no open pixels), word-level spintax, about 125 words or fewer for non-roofing, opt-out line plus Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033.
-4b. **Roofing landing-page email (Brennan, Nov 11 2026):** Brennan's Ember template carries the HTML, the one page-link button, and the fixed footer (opt-out and address); the bots' copy adds neither.
+4. **Content defaults:** plain text, no link or image in email 1, company name in the signature not hyperlinked [V6], open tracking off (no open pixels), word-level spintax, about 125 words or fewer for non-roofing, opt-out line plus Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033.
+4b. **Email 1 (Dec 1 2026):** no link in email 1 (the Nov 11 page-link exception is superseded). Ember's fixed footer still carries the opt-out and address; the bots' copy adds neither.
 5. Never bulk-send cold from a CRM or marketing tool (HubSpot-type) [V5].
 
 ## Warm-up and volume (needs Brennan before buy or send)
