@@ -3,8 +3,9 @@
 
 Usage:
   python3 scripts/brand_check.py --channel blog --file draft.md [--draft]
+  python3 scripts/brand_check.py --channel cold-email --subject "your recent roofs" --file draft.txt
   echo "text" | python3 scripts/brand_check.py --channel linkedin
-Channels: cold-email (roofing landing-page email), email, newsletter, blog,
+Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject, not a Subject: line in the body), email, newsletter, blog,
 longform, linkedin, facebook, x, x-reply, reddit, quora, gbp.
 --draft: the text is a writer handoff, so every flagged number must carry an
 inline citation marker ([S:ID], [src: URL], [fact: GW-...]) or a URL.
@@ -119,7 +120,58 @@ def fk_grade(text):
 
 def line_of(text, idx): return text.count("\n", 0, idx) + 1
 
-def check(text, channel, draft=False):
+
+def spin_options(s):
+    m = re.search(r"\{([^{}]+)\}", s)
+    if not m:
+        return [s]
+    out = []
+    for part in m.group(1).split("|"):
+        out.extend(spin_options(s[:m.start()] + part + s[m.end():]))
+    return out
+
+_SUBJECT_BANNED = re.compile(r"(?i)(?<![\w-])(?:free|guaranteed|discount|click here|sign up)(?![\w-])")
+_SUBJECT_URGENCY = re.compile(r"(?i)(?<![\w-])(?:urgent|urgently|immediately|act now|limited time|last chance|hurry|expires|only today|ending soon)(?![\w-])")
+_SUBJECT_EMOJI = re.compile(r"[\U0001F300-\U0001FAFF\U00002700-\U000027BF\U0000FE00-\U0000FE0F]")
+
+def subject_issues(subject):
+    """Dec 2 subject rule: about 2-5 lowercase words in the subject property."""
+    issues = []
+    if subject is None or not str(subject).strip():
+        return [("", "subject property is empty; write about 2-5 lowercase words to Copywriter Subject or Edited Subject")]
+    opts = spin_options(str(subject))
+    multi = len(opts) > 1
+    for opt in opts:
+        issues.extend(_one_subject_issues(opt, multi))
+    return issues
+
+def _one_subject_issues(s, multi=False):
+    issues = []
+    prefix = "a spintax option " if multi else "the subject "
+    t = s.strip()
+    if re.match(r"(?i)^re\s*:", t):
+        issues.append((t[:40], prefix + "uses a fake 'Re:'; remove it"))
+    if _SUBJECT_EMOJI.search(t):
+        issues.append((t[:40], prefix + "contains an emoji; remove it"))
+    core = t[:-1].rstrip() if t.endswith("?") else t
+    if core and re.search(r"[.!,;:]$", core):
+        issues.append((t[:40], prefix + "ends with punctuation; only an optional '?' is allowed"))
+    if core != core.lower():
+        issues.append((t[:40], prefix + "must be all lowercase"))
+    if _SUBJECT_BANNED.search(t):
+        issues.append((t[:40], prefix + "uses a banned word (free, guaranteed, discount, click here, or sign up)"))
+    if _SUBJECT_URGENCY.search(t):
+        issues.append((t[:40], prefix + "uses urgency wording; remove it"))
+    if re.search(r"\d,\d{3}", t):
+        issues.append((t[:40], prefix + "breaks the 100k rule; write '25k', not '25,000'"))
+    if re.search(r"\$\d|\d\$", t):
+        issues.append((t[:40], prefix + "has '$' touching a number; put a space between them"))
+    words = [w for w in core.split() if w]
+    if not (2 <= len(words) <= 5):
+        issues.append((t[:40], prefix + f"is {len(words)} word(s); use about 2-5 lowercase words"))
+    return issues
+
+def check(text, channel, draft=False, subject=None):
     flags = []
     def add(check_name, sev, match, idx, error):
         flags.append({"check": check_name, "severity": sev, "match": match, "line": line_of(text, idx) if idx is not None else None, "error": error})
@@ -182,8 +234,14 @@ def check(text, channel, draft=False):
     if channel == "linkedin" and text.strip() and "@gorilla works marketing" not in text.strip().splitlines()[0].lower():
         add("platform", "fail", "line 1", 0, "line 1 is missing the @Gorilla Works Marketing mention; add it on top")
     if channel == "cold-email":
-        for need in ["Subject:", "Preview:", "Eyebrow:", "Headline:", "Review quote:", "Review name:", "Body paragraph 1:", "Body paragraph 2:", "Proof line:", "CTA:"]:
+        for m in re.finditer(r"(?m)^\s*Subject\s*:", text):
+            add("cold_email_subject_in_body", "fail", "Subject:", m.start(), "has a 'Subject:' line in the copy body; write the subject to Copywriter Subject or Edited Subject and leave the copy body-only")
+            break
+        for need in ["Preview:", "Eyebrow:", "Headline:", "Review quote:", "Review name:", "Body paragraph 1:", "Body paragraph 2:", "Proof line:", "CTA:"]:
             if need not in text: add("cold_email_slots", "fail", need, None, f"is missing the labeled line '{need}'")
+        if subject is not None:
+            for match, err in subject_issues(subject):
+                add("cold_email_subject", "fail", match or "(empty)", None, err)
     # 8. Reading level
     grade, nwords = fk_grade(text)
     low, limit = GRADE_TARGET[channel]
@@ -219,9 +277,10 @@ def main():
     ap.add_argument("--channel", required=True, choices=CHANNELS)
     ap.add_argument("--file"); ap.add_argument("--text")
     ap.add_argument("--draft", action="store_true", help="writer handoff: require [S:ID]/[src:]/[fact:] markers")
+    ap.add_argument("--subject", help="cold-email: Copywriter Subject or Edited Subject value; not a Subject: line in the copy body")
     a = ap.parse_args()
     text = a.text if a.text is not None else (open(a.file, encoding="utf-8").read() if a.file else sys.stdin.read())
-    res = check(text, a.channel, a.draft)
+    res = check(text, a.channel, a.draft, subject=a.subject)
     print(json.dumps(res, indent=2, ensure_ascii=False))
     sys.exit(0 if res["pass"] else 1)
 
