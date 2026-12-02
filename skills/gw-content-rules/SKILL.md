@@ -29,7 +29,7 @@ Lead with **custom direct mail**; barely mention bulk/EDDM. No list needed: buil
 
 ## Reading level and format
 - Flesch-Kincaid (`brand_check.py`): grade 6-7 everywhere; fail over 7.
-- Channel formats (§8): cold email slots, blog AEO layout, LinkedIn mention first, X rules, Facebook text-only, Reddit disclosure, Quora answer-first.
+- Channel formats (§8): cold-email-copy, blog AEO layout, LinkedIn mention first, X rules, Facebook text-only, Reddit disclosure, Quora answer-first.
 - **AEO/FAQ:** question headings, answer first, standalone sections; FAQ answers 1-3 sentences.
 
 ## Always
