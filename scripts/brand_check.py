@@ -5,7 +5,7 @@ Usage:
   python3 scripts/brand_check.py --channel blog --file draft.md [--draft]
   python3 scripts/brand_check.py --channel cold-email --subject "your recent roofs" --file draft.txt
   echo "text" | python3 scripts/brand_check.py --channel linkedin
-Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject, not a Subject: line in the body), email, newsletter, blog,
+Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject; the body is unlabeled plain text, with no Label: slot lines), email, newsletter, blog,
 longform, linkedin, facebook, x, x-reply, reddit, quora, gbp.
 --draft: the text is a writer handoff, so every flagged number must carry an
 inline citation marker ([S:ID], [src: URL], [fact: GW-...]) or a URL.
@@ -171,6 +171,34 @@ def _one_subject_issues(s, multi=False):
         issues.append((t[:40], prefix + f"is {len(words)} word(s); use about 2-5 lowercase words"))
     return issues
 
+
+_NAMED_BODY_LABELS = {
+    "subject", "body", "preview", "preheader", "test arm", "eyebrow", "headline",
+    "review quote", "review name", "body paragraph 1", "body paragraph 2",
+    "proof line", "cta",
+}
+_LABEL_LINE = re.compile(r"(?m)^[ \t]*([A-Za-z][A-Za-z0-9 ./-]{0,40}):[ \t]")
+_LABEL_GREETING = re.compile(r"(?i)^(dear|hi|hello|hey)\b")
+_LABEL_PS = re.compile(r"(?i)^p\.?\s*s\.?$|^p\.?\s*p\.?\s*s\.?$")
+_BRACKET_LABEL = re.compile(r"\[(?:Subject|body|Body|Preview|Preheader|Eyebrow|Headline|Review quote|Review name|Body paragraph \d(?:/\d)?|Proof line|CTA|Test arm)\]", re.I)
+
+def is_field_label(label):
+    n = re.sub(r"\s+", " ", label).strip().lower().rstrip(".")
+    if _LABEL_PS.match(n) or _LABEL_GREETING.match(n):
+        return False
+    return True
+
+def body_label_issues(text):
+    issues = []
+    text = text.replace(PROOF_LINE, " ")
+    for m in _LABEL_LINE.finditer(text):
+        lab = m.group(1)
+        if is_field_label(lab):
+            issues.append((f"{lab}:", m.start(), f"has a field label '{lab}:' in the copy body; write only the plain text the prospect reads, with no labels"))
+    for m in _BRACKET_LABEL.finditer(text):
+        issues.append((m.group(0), m.start(), f"has a bracket label '{m.group(0)}' in the copy body; write only the plain text the prospect reads"))
+    return issues
+
 def check(text, channel, draft=False, subject=None):
     flags = []
     def add(check_name, sev, match, idx, error):
@@ -234,14 +262,13 @@ def check(text, channel, draft=False, subject=None):
     if channel == "linkedin" and text.strip() and "@gorilla works marketing" not in text.strip().splitlines()[0].lower():
         add("platform", "fail", "line 1", 0, "line 1 is missing the @Gorilla Works Marketing mention; add it on top")
     if channel == "cold-email":
-        for m in re.finditer(r"(?m)^\s*Subject\s*:", text):
-            add("cold_email_subject_in_body", "fail", "Subject:", m.start(), "has a 'Subject:' line in the copy body; write the subject to Copywriter Subject or Edited Subject and leave the copy body-only")
-            break
-        for need in ["Preview:", "Eyebrow:", "Headline:", "Review quote:", "Review name:", "Body paragraph 1:", "Body paragraph 2:", "Proof line:", "CTA:"]:
-            if need not in text: add("cold_email_slots", "fail", need, None, f"is missing the labeled line '{need}'")
+        for match, idx, err in body_label_issues(text):
+            add("cold_email_label", "fail", match, idx, err)
         if subject is not None:
             for match, err in subject_issues(subject):
                 add("cold_email_subject", "fail", match or "(empty)", None, err)
+            for match, idx, err in body_label_issues(str(subject)):
+                add("cold_email_subject", "fail", match, None, err.replace("copy body", "subject property").replace("plain text the prospect reads, with no labels", "bare subject text, with no labels"))
     # 8. Reading level
     grade, nwords = fk_grade(text)
     low, limit = GRADE_TARGET[channel]
