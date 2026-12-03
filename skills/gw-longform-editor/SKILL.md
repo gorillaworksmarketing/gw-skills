@@ -8,7 +8,7 @@ description: >-
   Editor's core skill. Use it even if the request just says "edit this post".
 ---
 # GW long-form editor
-Inputs: draft, brief, blueprint. Apply `gw-brand-guidelines`, `gw-content-rules`, `gw-claims-guardrails`, then `gw-qa-gate`. Examples: blog/drafts/2026-10-15/.
+Inputs: draft, brief, blueprint. Apply `gw-brand-guidelines`, `gw-content-rules`, `gw-claims-guardrails`, then `gw-qa-gate`.
 
 ## First, diagnose
 Save the incoming draft as `<name>.orig.md`. Run the coherence check (12b) first; a miss means (A). Then decide: (A) generic or AI-sounding, so rebuild from the brief; (B) real voice with problems, so edit line by line; (C) a point fix, so touch only that. If a sentence is specific, true, and sounds like Brennan, leave it alone.
@@ -25,12 +25,12 @@ Save the incoming draft as `<name>.orig.md`. Run the coherence check (12b) first
 9b. **Fact check (required, Nov 10):** rerun `gw-fact-check` step 4 yourself; every claim, quote, example, and link traced to a real source, or cut.
 9. **Stats:** each number matches a V/S ID or approved fact and names its source inline; no price wording; unbacked claims get `[NEED: ...]` or are cut.
 10. **Length:** cover the topic fully; never pad [JUDGMENT; Brennan to confirm].
-11. **Structure:** standalone answer-first sections, TL;DR, TOC, ✅ checklists, FAQ, Sources; blog: no images or HTML. Grade 6-7 (FK fail over 7); AI-answer writing per blueprints/blog.md. A human edit is required.
+11. **Structure:** standalone answer-first sections, TL;DR, TOC, ✅ checklists, FAQ, Sources; blog: no images or HTML. Grade 6-7 (FK fail over 7); AI-answer writing per blueprints/blog.md. A human edit is required. Blog Queue Sources: linked rich-text URL before Ready (blueprints/blog.md).
 12. **Refresh edits:** for a page that ranks, add the missing section and update stale facts; keep what works; no date-only changes. Record position and CTR, then wait 3-4 weeks.
-12b. **Coherence (required):** read it as the target owner: each line follows from the last, never contradicts itself, stats in plain words, no jargon, main point fits one sentence. A miss = rewrite, not polish (`gw-qa-gate` 9).
+12b. **Coherence (required):** read it as the target owner: each line follows, no self-contradiction, stats in plain words, no jargon, main point fits one sentence. A miss = rewrite, not polish (`gw-qa-gate` 9).
 13. **Score** 1-10 as a fence owner, an SEO reviewer, and Brennan; ship at 7+ each and 8+ average.
 14. **Publishing path** (blog/publishing-path.md) as in `longform-seo-article`.
 15. **Output:** final file, change log (words, link check, scores, retries), `gw-qa-gate` result.
 
 ## Learning loop
-Weekly (blueprints/blog.md): log repeat fixes so briefs and drafts improve.
+Weekly (blueprints/blog.md): log repeat fixes.
