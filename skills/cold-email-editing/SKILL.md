@@ -18,7 +18,7 @@ Work only the named industry (Roofing first), plus 12b backfill. **Roles:** edit
 **Data source IDs:** copy from guide 12b; never retype. `data_source_not_found`: re-copy the ID, then report.
 ## Pass 1: hard fails
 Any broken `cold-email-copy` rule or format. Also:
-- Any `Label:` line in a subject or copy field (blueprint). Hold the row. Empty subject, or a subject that breaks the 2–5 rule. The missing-Test-arm-label fail is suspended (pending Brennan).
+- Any `Label:` line in a subject or copy field (blueprint). Hold the row. Empty subject, or a subject that breaks the pattern rule. The missing-Test-arm-label fail is suspended (pending Brennan).
 - **Any link before a reply** (URL, domain, `{{page_link}}`, calendar link, or google.com/url wrapper) in email 1 or the follow-up. An open-tracking pixel (open tracking stays off, pending Brennan).
 - **Word count:** mechanical count of the body. Provisional ±10 words, pending Brennan. Every spintax variant must stay in range. Vs-arm check is suspended (pending Brennan).
 - **Review quote** (if used): word-for-word and 20-word rules in `cold-email-copy` (screenshot optional; pending 20-word limit).

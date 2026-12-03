@@ -3,9 +3,9 @@
 
 Usage:
   python3 scripts/brand_check.py --channel blog --file draft.md [--draft]
-  python3 scripts/brand_check.py --channel cold-email --subject "your recent roofs" --file draft.txt
+  python3 scripts/brand_check.py --channel cold-email --subject "built a page for Discount Example Roofing" --company "Discount Example Roofing" --file draft.txt
   echo "text" | python3 scripts/brand_check.py --channel linkedin
-Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject; the body is unlabeled plain text, with no Label: slot lines), email, newsletter, blog,
+Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject, with optional --company; the body is unlabeled plain text, with no Label: slot lines), email, newsletter, blog,
 longform, linkedin, facebook, x, x-reply, reddit, quora, gbp.
 --draft: the text is a writer handoff, so every flagged number must carry an
 inline citation marker ([S:ID], [src: URL], [fact: GW-...]) or a URL.
@@ -134,18 +134,35 @@ _SUBJECT_BANNED = re.compile(r"(?i)(?<![\w-])(?:free|guaranteed|discount|click h
 _SUBJECT_URGENCY = re.compile(r"(?i)(?<![\w-])(?:urgent|urgently|immediately|act now|limited time|last chance|hurry|expires|only today|ending soon)(?![\w-])")
 _SUBJECT_EMOJI = re.compile(r"[\U0001F300-\U0001FAFF\U00002700-\U000027BF\U0000FE00-\U0000FE0F]")
 
-def subject_issues(subject):
-    """Dec 2 subject rule: about 2-5 lowercase words in the subject property."""
+_LEGAL_SUFFIX = re.compile(
+    r"(?:,)?\s+(?:LLC|L\.L\.C\.|Inc\.?|Incorporated|Corp\.?|Corporation|Ltd\.?|Limited|LLP|PLLC|LP|PC|Co)\.?$",
+    re.I,
+)
+_SUBJECT_PATTERN = re.compile(
+    r"^(?P<pat>built a (?:page|video)|custom (?:page|video)|made a (?:page|video)|quick (?:page|video)|a (?:page|video)) for (?P<name>.+)$",
+    re.I,
+)
+
+def short_company(name):
+    s = (name or "").strip()
+    while True:
+        n = _LEGAL_SUFFIX.sub("", s).strip().rstrip(",").strip()
+        if n == s:
+            return s
+        s = n
+
+def subject_issues(subject, company=None):
+    """Dec 2 ~5:20 PT subject rule: page/video-for-{company} patterns; lowercase except the company name."""
     issues = []
     if subject is None or not str(subject).strip():
-        return [("", "subject property is empty; write about 2-5 lowercase words to Copywriter Subject or Edited Subject")]
+        return [("", "subject property is empty; write a page/video-for-{company} subject to Copywriter Subject or Edited Subject")]
     opts = spin_options(str(subject))
     multi = len(opts) > 1
     for opt in opts:
-        issues.extend(_one_subject_issues(opt, multi))
+        issues.extend(_one_subject_issues(opt, multi, company))
     return issues
 
-def _one_subject_issues(s, multi=False):
+def _one_subject_issues(s, multi=False, company=None):
     issues = []
     prefix = "a spintax option " if multi else "the subject "
     t = s.strip()
@@ -156,19 +173,50 @@ def _one_subject_issues(s, multi=False):
     core = t[:-1].rstrip() if t.endswith("?") else t
     if core and re.search(r"[.!,;:]$", core):
         issues.append((t[:40], prefix + "ends with punctuation; only an optional '?' is allowed"))
-    if core != core.lower():
-        issues.append((t[:40], prefix + "must be all lowercase"))
-    if _SUBJECT_BANNED.search(t):
-        issues.append((t[:40], prefix + "uses a banned word (free, guaranteed, discount, click here, or sign up)"))
+    m = _SUBJECT_PATTERN.match(core)
+    pat = name = None
+    if m:
+        pat, name = m.group("pat"), m.group("name").strip()
+    if pat is not None:
+        if pat != pat.lower():
+            issues.append((t[:40], prefix + "must be lowercase except the company name, which keeps its normal capitalization"))
+        pwords = [w for w in pat.split() if w] + ["for"]
+        # pat group does not include the word 'for'; count 'for' too
+        if not (2 <= len(pwords) <= 5):
+            issues.append((t[:40], prefix + f"pattern is {len(pwords)} word(s); use about 2-5 pattern words plus the company name"))
+        if _SUBJECT_BANNED.search(pat + " for "):
+            issues.append((t[:40], prefix + "uses a banned word in the pattern (free, guaranteed, discount, click here, or sign up); a banned word is allowed only when it is part of the company name"))
+        if company:
+            expect = short_company(company)
+            got = name
+            got_short = short_company(got)
+            if got != expect:
+                if got_short.lower() == expect.lower() and got != expect and got_short == expect:
+                    issues.append((t[:40], prefix + "should drop LLC/Inc/Co. and similar legal suffixes from the company name"))
+                elif got.lower() == expect.lower() or got_short.lower() == expect.lower():
+                    issues.append((t[:40], prefix + "must keep the company's capitalization; only the pattern is lowercase"))
+                else:
+                    issues.append((t[:40], prefix + "should use the short company name after 'for'"))
+    else:
+        if company:
+            issues.append((t[:40], prefix + "must use a page/video-for-{company} pattern (built/custom/made/quick/a page or video for the company, or a close variant)"))
+        elif core != core.lower():
+            # no --company and no recognizable pattern: do not fail mixed case (the name may be present)
+            pass
+        if pat is None and not company:
+            if _SUBJECT_BANNED.search(core):
+                issues.append((t[:40], prefix + "uses a banned word (free, guaranteed, discount, click here, or sign up)"))
+        words = [w for w in core.split() if w]
+        if pat is None and not company and not (2 <= len(words) <= 5):
+            # skip 2-5 when a long capitalized name may be present without --company
+            if core == core.lower() and not (2 <= len(words) <= 5):
+                issues.append((t[:40], prefix + f"is {len(words)} word(s); use about 2-5 pattern words plus the company name"))
     if _SUBJECT_URGENCY.search(t):
         issues.append((t[:40], prefix + "uses urgency wording; remove it"))
     if re.search(r"\d,\d{3}", t):
         issues.append((t[:40], prefix + "breaks the 100k rule; write '25k', not '25,000'"))
     if re.search(r"\$\d|\d\$", t):
         issues.append((t[:40], prefix + "has '$' touching a number; put a space between them"))
-    words = [w for w in core.split() if w]
-    if not (2 <= len(words) <= 5):
-        issues.append((t[:40], prefix + f"is {len(words)} word(s); use about 2-5 lowercase words"))
     return issues
 
 
@@ -199,7 +247,7 @@ def body_label_issues(text):
         issues.append((m.group(0), m.start(), f"has a bracket label '{m.group(0)}' in the copy body; write only the plain text the prospect reads"))
     return issues
 
-def check(text, channel, draft=False, subject=None):
+def check(text, channel, draft=False, subject=None, company=None):
     flags = []
     def add(check_name, sev, match, idx, error):
         flags.append({"check": check_name, "severity": sev, "match": match, "line": line_of(text, idx) if idx is not None else None, "error": error})
@@ -265,7 +313,7 @@ def check(text, channel, draft=False, subject=None):
         for match, idx, err in body_label_issues(text):
             add("cold_email_label", "fail", match, idx, err)
         if subject is not None:
-            for match, err in subject_issues(subject):
+            for match, err in subject_issues(subject, company=company):
                 add("cold_email_subject", "fail", match or "(empty)", None, err)
             for match, idx, err in body_label_issues(str(subject)):
                 add("cold_email_subject", "fail", match, None, err.replace("copy body", "subject property").replace("plain text the prospect reads, with no labels", "bare subject text, with no labels"))
@@ -305,9 +353,10 @@ def main():
     ap.add_argument("--file"); ap.add_argument("--text")
     ap.add_argument("--draft", action="store_true", help="writer handoff: require [S:ID]/[src:]/[fact:] markers")
     ap.add_argument("--subject", help="cold-email: Copywriter Subject or Edited Subject value; not a Subject: line in the copy body")
+    ap.add_argument("--company", help="cold-email: company name for the subject pattern (keeps its capitalization; banned words inside the name are exempt)")
     a = ap.parse_args()
     text = a.text if a.text is not None else (open(a.file, encoding="utf-8").read() if a.file else sys.stdin.read())
-    res = check(text, a.channel, a.draft, subject=a.subject)
+    res = check(text, a.channel, a.draft, subject=a.subject, company=a.company)
     print(json.dumps(res, indent=2, ensure_ascii=False))
     sys.exit(0 if res["pass"] else 1)
 
