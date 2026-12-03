@@ -1,9 +1,10 @@
-Preview: Your Google reviews, a sample mailer and the homes near your recent roofs.
-Eyebrow: 88 Google reviews at 4.9
-Headline: Family roofers since 1998
-Review quote: Fair price, $12,000 less than the other quote, and the crew was spotless.
-Review name: Dana P.
-Body paragraph 1: Acme Roofing has served Tacoma and Puyallup since 1998, and your reviews keep naming the cleanup crew. That kind of work should be in front of more nearby homes once a job wraps.
-Body paragraph 2: I built Acme a personal page showing how cold email, custom direct mail and a landing page for every homeowner reach the homes around your recent jobs while your crew's work is still the talk of the street.
-Proof line: Real Great Roofing: "$90,000 in leads from just one mail drop."
-CTA: See my page -> {{page_link}}
+Hi Dana,
+
+Your reviews keep naming the cleanup crew, and that kind of work should be in front of more nearby homes once a job wraps.
+
+> Fair price, $12,000 less than the other quote, and the crew was spotless.
+
+Reply yes and I will send the short video and page I put together for you.
+
+Brennan
+P.S. Real Great Roofing: "$90,000 in leads from just one mail drop."
