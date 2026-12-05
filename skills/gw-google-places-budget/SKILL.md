@@ -11,7 +11,7 @@ Brennan's rule (Nov 13, 2026): **use all of the free Google Places allowance eac
 
 ## Same full record on every path (HARD RULE, Nov 13)
 Every path (Ember Places, signed-out browser, or both) gives the same complete record:
-- Business name, Google Place ID (dedupe on insert), Maps listing URL, full address, city and state, service-area flag
+- Business name, Google Place ID (dedupe on insert: snapshot + live), Maps listing URL, full address, city and state, service-area flag
 - Phone and website; rating and live review count
 - Reviews: every first-page review at create and enrich, no cap (Dec 4 4:11 PM PT; supersedes Dec 1), with screenshot proof
 - Description (Google editorial or Maps), primary and other categories
@@ -27,17 +27,16 @@ If a path misses a field, fill it from the other path or the site. A row is comp
 
 ## Order of lookups
 1. **Places first.** While `freeRemaining > 0`, use `POST /places/search` (up to 20 businesses = 1 credit; fields: blueprint). `GET /places/{placeId}` only when it adds a field and credits allow.
-2. Max value per credit: full pages of qualifying businesses (trade plus zip, >= 30 reviews; settled Nov 25). Search every ZIP, one at a time (`cold-email-lead-research`); never re-search an exhausted zip or variant.
+2. Max value per credit: full pages of qualifying businesses (trade plus zip, >= 30 reviews). Search every ZIP, one at a time (`cold-email-lead-research`); never re-search an exhausted zip or variant.
 3. **Browser second:** signed-out Maps scrape only after `/places/status` shows `freeRemaining` is 0; log the reason. A missing `EMBER_API_KEY` is a blocker, not scrape permission.
 4. Browser use where Places can't do the job (review screenshots, missing fields, first-page review gaps) is not a fallback.
 
-**Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** at create and enrich, copy every first-page review, any stars, no filter, no cap; no More reviews, next page, or Search dialog. A short set (1–3) is never Failed. 30+ gate and blank-Reviews hold stay. Never sign in. (blueprint)
+**Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** at create and enrich, copy every first-page review, any stars, no filter, no cap; no More reviews, next page, or Search dialog. A short set is never Failed. Places API ≤5. 30+ gate and blank-Reviews hold stay. Never sign in. (blueprint)
 
 ## Never go over
-- Before each billed call, check it fits `freeRemaining`; never go past the free limit; respect perMinuteLimit. 300/day does not override this cap.
+- Before each billed call, check it fits `freeRemaining`; spend free credits while any remain (no even pacing); never go past the free limit; respect perMinuteLimit. 300/day does not override this cap.
 - Never retry a failed or timed-out Places call (it still uses a credit) and do not switch to the browser: log it, read back `/places/status` and the ledger. Only free `/places/status` reads may retry (429 Retry-After; 409/5xx up to 3).
 - Over the free limit: tell Brennan right away (usage vs. limit) and stop billed calls.
 - A guard that declines a billed call at the free cap is not an API error: log `free cap reached, no billed call`, not an outage (`api-issue-handling`).
-- Use every free credit by 1 day before expiry (pacing: blueprint).
 
 **Report:** every run logs credits used and remaining, plus browser lookups and why. Weekly: blueprint.
