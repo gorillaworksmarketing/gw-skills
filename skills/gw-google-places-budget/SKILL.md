@@ -18,7 +18,7 @@ Every path (Ember Places, signed-out browser, or both) gives the same complete r
 - Hours, business status, price level, photo count, attributes when shown
 - From the company website: every published email, extracted text, business LinkedIn and Facebook links
 
-If a path misses a field, fill it from the other path or the site. A row is complete only when every field is filled or marked not available. Never overwrite a filled field with a blank, invent a value, or pay for enrichment (v3.22 0.5).
+If a path misses a field, fill it from the other path or the site. A row is complete only when every field is filled or marked not available. Never overwrite a filled field with a blank, invent a value, or pay for enrichment.
 
 ## Source of truth
 - Places runs through Ember (`EMBER_API_KEY`; base URL: blueprint). Never print the key. Check the key before discovery; if missing, stop with a BLOCKED flag and report (`api-issue-handling`); do not fall back to the browser.
@@ -31,7 +31,7 @@ If a path misses a field, fill it from the other path or the site. A row is comp
 3. **Browser second:** signed-out Maps scrape only after `/places/status` shows `freeRemaining` is 0; log the reason. A missing `EMBER_API_KEY` is a blocker, not scrape permission.
 4. Browser use where Places can't do the job (review screenshots, missing fields, first-page review gaps) is not a fallback.
 
-**Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** at create and enrich, copy every first-page review, any stars, no filter, no cap; no More reviews, next page, or Search dialog. A short set is never Failed. Places API ≤5. 30+ gate and blank-Reviews hold stay. Never sign in. (blueprint)
+**Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** at create and enrich, copy every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". Short set never Failed. Places API ≤5. 30+ gate and blank-Reviews hold stay. Never sign in.
 
 ## Never go over
 - Before each billed call, check it fits `freeRemaining`; spend free credits while any remain (no even pacing); never go past the free limit; respect perMinuteLimit. 300/day does not override this cap.
