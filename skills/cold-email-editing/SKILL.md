@@ -21,7 +21,7 @@ Any broken `cold-email-copy` rule or format. Also:
 - Any `Label:` line in a subject or copy field (blueprint). Hold the row. Empty subject, or a subject that breaks the pattern rule. An empty **Test Arm** is a hard fail.
 - **Any link before a reply** (URL, domain, `{{page_link}}`, calendar link, or google.com/url wrapper) in email 1 or the follow-up. Open-tracking pixel (stays off, pending Brennan).
 - **Word count:** mechanical count of the body. Provisional ±10 words, pending Brennan. Every spintax variant must stay in range. Check the count against **Test Arm**.
-- **Review quote** (if used): word-for-word and 20-word rules in `cold-email-copy` (screenshot optional; pending 20-word limit).
+- **Review quote** (if used): word-for-word, 20-word, and no-line-ending-in-"…" rules in `cold-email-copy` (screenshot optional).
 - Unsourced/wrong fact, guarantees, ROI, unapproved claims (`[NEED: ...]`); `brand_check.py --channel cold-email` fail.
 - Status = Send, fields beyond the handoff list, no claim table, more than one follow-up or a non-day-3 follow-up. Generic drafts go back.
 ## Pass 2-4
