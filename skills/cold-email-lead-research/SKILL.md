@@ -13,7 +13,7 @@ Detail: blueprints/cold-email.md. Places: `gw-google-places-budget`. Never inven
 
 ## Scope
 **Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; finish the current state first; metro-first in-state (Dec 3; blueprint); never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
-**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day, no carry-over . Every ZIP via `zip_discover.py` (exhaust each; blueprint). No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
+**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day, no carry-over. Every ZIP via `zip_discover.py` (exhaust each; blueprint). No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
 
 **Dec 7 (blueprint):** 300 without exception (Brennan); same-day catch-up on browser, not billed; ZIP Search Log 1×/day; city from search ZIP; reviews never blank on 30+; no duplicates; lock/watchdog/crash log.
 
@@ -30,5 +30,5 @@ Before discovery, check `EMBER_API_KEY` (env or secrets file); if unloaded, writ
 ## Failed, complete, brief
 **Failed check:** Failed / Failed - Website / Bad match / Drop; unusable Hunter; active HOLD/FAIL (blueprint); stale NQR: recopy; 29 or fewer reviews (backfill Failed, "review count 29 or fewer"). Never work them; report why. **Website won't load (Dec 4 4:12 PM PT; supersedes 4:10):** Website Retry, not Failed first; one retry after ≥1 day (1–2 days; cap 1 in code); then Email Lookup or Failed - Website. **Duplicates:** keep the most complete (blueprint); others Drop, never delete.
 **Complete every step:** dedupe first, then every pipeline field; missing fields to their owner; a failure fails the row and stops.
-**Handoff (Dec 7):** Maps, Hunter (Ember), copywriter, then editor, who alone sets Ready to Send. Never edit a row after it or Ember's write-backs (blueprint).
+**Handoff (Dec 7):** Maps, Hunter (Ember), copywriter, then editor, who alone sets Ready to Send. Never edit a row after it or Grok Bot's outcome fields (blueprint).
 **Account brief:** 3 layers, hooks, angle (blueprint). Facts only, no guesses; conflicting [U]. **No hook: HOLD.**

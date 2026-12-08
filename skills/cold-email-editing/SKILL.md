@@ -14,7 +14,7 @@ description: >-
 Spec: blueprint; `cold-email-copy` is the rule source for email 1. Apply `gw-brand-guidelines`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`. Never send, schedule or activate.
 **Resumed** (Brennan quote relayed by Grok Bot, Dec 7 7:13 PM PT: "Resume editing now").
 Work only the named industry (Roofing first), plus backfill. **Roles:** edit both writers' rows (Claude (Replit), Grok Bot); never change Copywriter or Email Copy.
-**Preflight:** Notion and filtered REST: `api-access-guide`. Data source IDs: copy from guide 12b. No key asks (`never-ask-for-connected-credentials`). All-fail: Skill Builder and Grok Bot. Status / Landing Page Status: `select`.
+**Preflight:** Notion and filtered REST: `api-access-guide`. Data source IDs: copy from guide 12b. No key asks (`never-ask-for-connected-credentials`). All-fail: Skill Builder and Grok Bot.
 ## Pass 1: hard fails
 Any broken `cold-email-copy` rule or format. Also:
 - Any `Label:` line in a subject or copy field (blueprint). Hold the row. Empty subject, or a subject that breaks the pattern rule. An empty **Test Arm** or **Preview Text** is a hard fail.
@@ -25,10 +25,10 @@ Any broken `cold-email-copy` rule or format. Also:
 - Bot-set Status = Send, fields beyond the handoff list, no claim table, more than one follow-up or a non-day-3 follow-up. Generic drafts go back.
 **Pass 2-4:** Sweeps, panel, retry (blueprint): all 7+, avg 8+; note lowest. Max 2 rewrites, then escalate.
 ## Final copy and handoff
-Write only the bare subject to **Edited Subject**; Edited Email Copy is only the plain text the prospect reads (no labels). Verify **Test Arm** (fix if wrong) and **Preview Text**. Never pair originals (no fallback to Copywriter Subject). Re-read the row before a write.
+Write only the bare subject to **Edited Subject**; Edited Email Copy is only the plain text the prospect reads (no labels). Verify **Test Arm** is a currently active offer (fix if wrong) and **Preview Text**. Never pair originals (no fallback to Copywriter Subject). Re-read the row before a write.
 1. **Outreach Email:** one Hunter usable address (Verified, valid, deliverable, `accept_all` false; per-check if present, else top-level; not disposable). None: failed, reason in Editor Notes; keep copy.
 2. **Landing pages are built only after a reply.** Do not set the Ready trio on first edit. Never write landing-page output fields or Send; never mark Published, Building or Built; never rebuild a live page. (Rows already Ready stay as they are.)
-Writes one at a time, ~350 ms apart, never in parallel, then a read-back. **After a PASS only**, set Status = **Ready to Send** yourself, no Brennan review (only these rows go to Ember). Held/FAIL rows stay Editing. After it, never edit the row or Ember's write-backs (Status Sent/Positive Reply/Negative Reply/No Response, Email Cycle, Next Contact Date, Offers Sent, Last Email Sent).
+Writes one at a time, ~350 ms apart, never in parallel, then a read-back. **After a PASS only**, set Status = **Ready to Send** yourself, no Brennan review (only these rows go to Ember). Held/FAIL rows stay Editing. After it, never edit the row or Grok Bot's outcome fields (Status Sent/Positive Reply/Negative Reply/No Response, Email Cycle, Next Contact Date, Offers Sent, Test Arm, Last Email Sent; blueprint).
 ## Failed rows, steps, stalls
 **Failed check:** the `cold-email-copy` list, plus duplicates, and blank Reviews (hold, do not edit). Never work it.
 **Complete every step (Brennan):** dedupe first; missing fields: run if yours, else hand to the owner. A failure fails the row and stops.
