@@ -235,7 +235,7 @@ All channels: no hashtags; no em dashes; one CTA at most; UTM on every gorillawo
 - Examples: a made-up scenario says so ("say a roofer in Mesa mails..."); never shown as a real client [S:gw-fact-check].
 - Escalate, never answer publicly: prices, budgets, timing, availability, custom integrations, legal topics, new case studies, complaints, press, privacy, credentials or lists [S:gw-claims-guardrails].
 - CAN-SPAM on every commercial email: opt-out line and the Kirkland address (roofing cold email: in Brennan's Ember footer) [S:gw-qa-gate 7c].
-- Free tactics only; bots never publish, post, or send; only Brennan sets Send [S:gw-skills-index].
+- Free tactics only; bots never publish, post, or send. The editor alone sets Notion Status = Ready to Send after a PASS, the only gate (Dec 7 2026; replaces "only Brennan sets Send") [S:cold-email blueprint].
 - Confidential: no client data, recipient records, internal paths, prompts, scoring recipes, provider internals [S:gw-claims-guardrails].
 
 ---
