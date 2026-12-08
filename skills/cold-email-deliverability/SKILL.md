@@ -8,7 +8,7 @@ description: >-
   the request just says "why are replies down?".
 ---
 # Cold email deliverability
-Detail: blueprint (Deliverability). Bots never send, schedule or activate (only the approved Ember flow sends); Brennan approves domains, spend and flow activation. Flows approved, not activated, as of Dec 7 (Grok Bot).
+Detail: blueprint (Deliverability). Bots never send, schedule or activate (only the approved Ember flow sends); Brennan approves domains, spend and flow activation.
 
 ## Setup
 1. **Secondary sending domain**, forwarded to the main site. hello@gorillaworksmarketing.com is never used for cold email.
@@ -18,13 +18,13 @@ Detail: blueprint (Deliverability). Bots never send, schedule or activate (only 
 5. Never bulk-send cold from a CRM or marketing tool (HubSpot-type) [V5].
 
 ## Volume and sending
-21-day warm-up only, then 15 cold emails per inbox a day (20 max). Scale by adding warmed Google inboxes, never past 20. Google inboxes only for new buys; a warm reserve behind every live inbox; never the main domain. One Ember flow per state. Send Mon–Fri 8 AM–4 PM in the prospect's/state's local time (Dec 7; was 8–5; Address, City, State; no Timezone property). Each flow rotates all its inboxes: 2 min apart in a round, random 14–33 min between rounds, random 14–33 min minimum per inbox (Ember enforces; blueprint); Brennan adds/removes inboxes. Cadence: email 1, threaded day-3 follow-up if no reply. Negative reply, unsubscribe or bounce: removed, Negative Reply, suppressed forever. No-responders: every 45 days, 3 cycles, 90 days off, repeat. Drafts only; the editor sets Ready to Send, never Send.
+21-day warm-up only. Warm-up ramp per inbox (Grok Bot setup decision, Dec 7; replaces 15/day, 20 max): 8/day, 13 from Dec 14, 16 from Dec 21 (a routine steps it up); 16 is the ceiling until Brennan changes it. Google inboxes only for new buys; a warm reserve behind every live inbox; never the main domain. One Ember flow per state. Send Mon–Fri 8 AM–4 PM in the flow's one time zone: the zone covering most of that state's leads, set per flow (e.g. ID America/Boise, AZ America/Phoenix; was 8–5). Each flow rotates all its inboxes: 2 min apart in a round, random 14–33 min between rounds, random 14–33 min minimum per inbox (Ember enforces; blueprint); Brennan adds/removes inboxes. Cadence: email 1, threaded day-3 follow-up if no reply. Negative reply, unsubscribe or bounce: removed, Negative Reply, suppressed forever. No-responders: every 45 days, 3 cycles, 90 days off, repeat. The editor sets Ready to Send, never Send.
 
 ## List hygiene
 Verify every address within 7 days of sending (Bulk Email Checker free tier). Flag catch-alls. Suppress unsubscribes, bounces, and "no" replies across every mailbox at once.
 
 ## Health and thresholds
-Weekly: Postmaster, seed test, inbox under 1% on 100+ sends, auto-responder test, 50% spare capacity (blueprint). **Hard pause (stop, tell Brennan):** bounces over 5%, complaints over 0.3%, or a sudden reply drop. Early-warning numbers (bounces over 2%, complaints near 0.1%, reply rate under 1% after 300+ sends): blueprint.
+Weekly health checks: blueprint. **Hard pause (stop, tell Brennan):** bounces over 5%, complaints over 0.3%, or a sudden reply drop. Early-warning numbers (bounces over 2%, complaints near 0.1%, reply rate under 1% after 300+ sends): blueprint.
 **Triage:** Scope (one inbox or all?), authentication, reputation, list quality, content last. Bad lists and identical copy are the usual causes. Fix: re-verify, recheck DNS, refresh spintax, lower volume. Funnel: list, deliverability, copy, sales [V7]. Judge each offer arm after about 1,000 sends; no positive reply means change the offer, not the domain. For speed add warmed mailboxes (Brennan approves).
 **Metrics:** per-inbox bounce, complaint, unsubscribe and **human** reply rate (exclude out-of-office and auto-replies) [V6]; positives; booked calls. No open rate.
 

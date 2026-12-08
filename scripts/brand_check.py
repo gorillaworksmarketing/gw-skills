@@ -247,7 +247,7 @@ def body_label_issues(text):
         issues.append((m.group(0), m.start(), f"has a bracket label '{m.group(0)}' in the copy body; write only the plain text the prospect reads"))
     return issues
 
-def check(text, channel, draft=False, subject=None, company=None):
+def check(text, channel, draft=False, subject=None, company=None, preview=None):
     flags = []
     def add(check_name, sev, match, idx, error):
         flags.append({"check": check_name, "severity": sev, "match": match, "line": line_of(text, idx) if idx is not None else None, "error": error})
@@ -317,6 +317,12 @@ def check(text, channel, draft=False, subject=None, company=None):
                 add("cold_email_subject", "fail", match or "(empty)", None, err)
             for match, idx, err in body_label_issues(str(subject)):
                 add("cold_email_subject", "fail", match, None, err.replace("copy body", "subject property").replace("plain text the prospect reads, with no labels", "bare subject text, with no labels"))
+        if preview is not None:
+            # Preview Text property (Grok Bot setup decision, Dec 7 2026): bare preview only; empty is a hard fail.
+            if not str(preview).strip():
+                add("cold_email_preview", "fail", "(empty)", None, "Preview Text is empty; an empty Preview Text is a hard fail")
+            for match, idx, err in body_label_issues(str(preview)):
+                add("cold_email_preview", "fail", match, None, err.replace("copy body", "Preview Text property").replace("plain text the prospect reads, with no labels", "bare preview text, with no labels"))
     # 8. Reading level
     grade, nwords = fk_grade(text)
     low, limit = GRADE_TARGET[channel]
@@ -353,10 +359,11 @@ def main():
     ap.add_argument("--file"); ap.add_argument("--text")
     ap.add_argument("--draft", action="store_true", help="writer handoff: require [S:ID]/[src:]/[fact:] markers")
     ap.add_argument("--subject", help="cold-email: Copywriter Subject or Edited Subject value; not a Subject: line in the copy body")
+    ap.add_argument("--preview", help="cold-email: Preview Text property value (bare preview text, no labels; empty fails)")
     ap.add_argument("--company", help="cold-email: company name for the subject pattern (keeps its capitalization; banned words inside the name are exempt)")
     a = ap.parse_args()
     text = a.text if a.text is not None else (open(a.file, encoding="utf-8").read() if a.file else sys.stdin.read())
-    res = check(text, a.channel, a.draft, subject=a.subject, company=a.company)
+    res = check(text, a.channel, a.draft, subject=a.subject, company=a.company, preview=a.preview)
     print(json.dumps(res, indent=2, ensure_ascii=False))
     sys.exit(0 if res["pass"] else 1)
 

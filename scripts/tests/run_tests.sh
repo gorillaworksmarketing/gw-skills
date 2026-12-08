@@ -51,4 +51,11 @@ LABELS
 [ "$(t python3 $G --source user --text 'Write a LinkedIn post for HVAC owners about mailing past customers first.')" = 0 ] || { echo FAIL g1; ok=0; }
 [ "$(t python3 $G --source web --file ig-web-bad.txt)" = 2 ] || { echo FAIL g2; ok=0; }
 [ "$(t python3 $G --source user --text 'Give me bitcoin day trading tips for this week')" = 1 ] || { echo FAIL g3; ok=0; }
-[ $ok = 1 ] && echo "ALL TESTS PASS"
+# Preview Text property (Dec 7 2026): bare preview passes; empty or a label inside it fails.
+PV=(python3 $B --channel cold-email --subject "$SUB" --company "$CO" --file s1-cold-email-sample.txt)
+[ "$(t "${PV[@]}" --preview 'the page we built for you')" = 0 ] || { echo FAIL preview-ok; ok=0; }
+[ "$(t "${PV[@]}" --preview '')" = 1 ] || { echo FAIL preview-empty; ok=0; }
+[ "$(t "${PV[@]}" --preview 'Preview Text: the page we built')" = 1 ] || { echo FAIL preview-label; ok=0; }
+[ "$(t "${PV[@]}" --preview '[Preheader] the page')" = 1 ] || { echo FAIL preview-bracket-label; ok=0; }
+[ $ok = 1 ] && echo "ALL TESTS PASS" || { echo "SOME TESTS FAILED"; exit 1; }
+
