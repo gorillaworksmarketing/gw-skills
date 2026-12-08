@@ -26,7 +26,7 @@ Brennan's rule (2026-11-24, America/Phoenix): every API access issue must be rep
 - **No credit purchases.** If allowance is exhausted, stop and escalate; do not buy credits.
 
 ## 3. Escalate to Brennan
-Auth failures: follow classify (Notion access failures go to Skill Builder and Grok Bot, never to Brennan as a missing key). Also escalate when quota or allowance is exhausted; you find a bug in his apps (Ember, the finance app, and others); or data is lost or held. Include the API, the error class, America/Phoenix times, and what you already tried.
+Auth failures: follow classify (Notion access failures go to Skill Builder and Grok Bot, never to Brennan as a missing key). Also escalate when quota or allowance is exhausted; you find a bug in his apps (Ember, the finance app, and others); or data is lost or held. **Replit prompts (agent-reported, Grok Bot Dec 7 8:10 PM PT):** send none until Brennan has seen the exact prompt and said yes. Include the API, the error class, America/Phoenix times, and what you already tried.
 
 ## 4. After a fix
 Send the cause and the fix to GW Skill Builder so the relevant skill (and blueprint, if needed) is updated. A one-off script is not the lasting record.
@@ -34,8 +34,4 @@ Send the cause and the fix to GW Skill Builder so the relevant skill (and bluepr
 ## 5. Log with times
 Record start and end (America/Phoenix), the endpoint, the status or error code, and the outcome. Do not log secrets or prospect emails.
 
-## Worked example (Nov 25–26)
-Roofing slots died silently Nov 25 evening and all four Nov 26 slots (0 rows) when detached processes lacked keys and `run.sh` exited under `set -e`. Lasting rule: startup key check and crash trap (`api-access-guide`, `never-ask-for-connected-credentials`).
-
-## Other examples
-2026-11-24 held Hunter saves, and 2026-11-25 Reddit box block: blueprints/api-access-guide.md.
+Examples (Nov 24–26: silent slot failures, held Hunter saves, Reddit box block): blueprints/api-access-guide.md.
