@@ -106,6 +106,13 @@ The Replit/Claude field list stays read-only: adding these properties does not g
 
 **IDs (from the all-hands guide; verify live if a write depends on them):** hub parent Cold Leads – US `40892472-fef9-81bd-ad87-d33ec80ff253`; default Fencing data source `a4454d83-7e9f-4e5c-8b81-31fd957e6180`. Active intake is Roofing (data source prefix `4f68dbd1…`). Full UUIDs are in the live guide, not repeated here from stale snapshots. These IDs are internal reference IDs, not secrets. They are listed only as a check against the live 12b registry; always copy from 12b, never retype from this paragraph.
 
+**Notion select options: no rename via the API, and never a partial options list (Grok Bot, tested Dec 7; skill `notion-shared-rate-limit`).**
+1. Notion's API can't rename select or multi-select options. A PATCH that sends an option id with a new name returns 200 but changes nothing. Tested Dec 7 with API versions 2025-09-03 and 2026-03-11, on both the data-source and database endpoints.
+2. A schema PATCH that sends only some of a property's options deletes every option left out, and the option ids change. This happened on Roofing Test Arm; the options were restored and the row values survived.
+**Fix:** never send a partial options list. Always GET the full option list and send all of it back. To rename an option, either Brennan renames it in the Notion app, or a bot rewrites the rows to a new option and the old option is deleted in the app later.
+
+**Notion query lag (GW Email Editor):** Notion query results lag behind writes by a few seconds, so re-read each row right before writing to it.
+
 **Copywriter and editor schedules are not quiet windows** (per Grok Bot relay of Brennan, Nov 25 7 PM America/Phoenix). Those bots may still run on their schedules (Copywriter 7:00 AM, 1:30 PM, and 5:30 PM PT; Editor 9:30 AM, 3:30 PM, and 7:30 PM PT (one hour later in America/Phoenix in winter)); bulk writers do not sit idle for them. No funnel stage has a daily cap (Nov 24, 2026, 4:02 PM PT). Pace with the shared token bucket, not a clock.
 
 ---
@@ -129,7 +136,8 @@ The Replit/Claude field list stays read-only: adding these properties does not g
 
 - `GET /hunter/status` — config; no credits
 - `GET /hunter/account` — plan / remaining included credits
-- `GET /hunter/workflow` — config, enabled flag, recent jobs (list is only the latest ~50)
+- `GET /hunter/workflow` — config, enabled flag, recent jobs (list is only the latest ~50; ignores paging)
+- `GET /hunter/workflow/jobs?attention=...` — held or uncertain jobs; pages through the full history (Grok Bot, Dec 7–8)
 - `GET` or `POST /hunter/workflow/refresh` — live allowance + Notion field metadata; no email-lookup credits (may 429 `HUNTER_BUSY`)
 - `POST /hunter/workflow/jobs/{id}/reconcile` — receipt vs Notion readback; no re-verify
 - `POST /hunter/email-verifier` — paid verify of an explicit address (research only)
@@ -167,7 +175,20 @@ The Replit/Claude field list stays read-only: adding these properties does not g
 
 **Hunter Evidence `accept_all`:** Ember often writes `accept_all` only on the top-level verification, not on each individual check. When reading Hunter Evidence, use the per-check `accept_all` when it is present; otherwise fall back to the top-level verification's `accept_all`. Do not change Ember.
 
-**Requested Ember product fixes** (not bot workarounds; also in `blueprints/cold-email.md`): retry its own Notion save with backoff on 429 or connection errors instead of holding the job; make the Hunter job list pageable/filterable (the list is only the latest ~50, so older holds can scroll out of view); split skipped vs real save failures in totals; when Ember saves a "no usable email" result, set Status to `Failed` (Brennan Nov 18) instead of leaving the row at Email Lookup; a row that is already Verified should not be left at Email Lookup; write `accept_all` on every individual Hunter Evidence check, not only on the top-level verification (bots do not change Ember; Brennan owns this on Replit).
+**Requested Ember product fixes** (not bot workarounds; also in `blueprints/cold-email.md`): retry its own Notion save with backoff on 429 or connection errors instead of holding the job; make the Hunter job list pageable/filterable (`GET /hunter/workflow` is only the latest ~50; `GET /hunter/workflow/jobs?attention=...` now pages the full history, Dec 7–8); split skipped vs real save failures in totals; when Ember saves a "no usable email" result, set Status to `Failed` (Brennan Nov 18) instead of leaving the row at Email Lookup; a row that is already Verified should not be left at Email Lookup; write `accept_all` on every individual Hunter Evidence check, not only on the top-level verification (bots do not change Ember; Brennan owns this on Replit).
+
+**Hunter held-save lessons (Grok Bot's `hunter-held-save-retry` run, Dec 7–8; skills `hunter-notion-save-recovery`, `api-issue-handling`).**
+1. `GET /hunter/workflow` only returns the latest 50 jobs and ignores paging. To list held or uncertain jobs, use `GET /hunter/workflow/jobs?attention=...`, which pages through the full history.
+2. 409 `HUNTER_BUSY` during reconcile: back off 30 to 60 s, retry up to 3 times, then leave the job for the next run. Don't count it as a failure.
+3. `recover-save` returning 500 on interrupted jobs that are stuck in held or reading with a stored result: retry at most twice per run. Never save by hand when the stored results conflict (for example, domain search says valid but the verifier says unknown or accept-all with usableEmails empty). Leave the row at Email Lookup and list it as needing attention. Use made-up company names only in the public repo, never real names.
+4. If the verifier returned 222 `verification_failed` and domain search found 0 emails, there is no validated result, so leave the row alone.
+5. The routine can only deliver to Brennan's chat. It writes API issues to its log and flags them in its summary, and Grok Bot forwards them to Skill Builder.
+
+**Brennan's Dec 8 Hunter decision (Brennan decision relayed by Grok Bot).**
+- Ember keeps saving Hunter results (`notionWriteback` `ember`), and the `external_transfer` switch is off.
+- Every Ember-registered Cold Leads source has a rich_text column **Unverified Emails**. Grok Bot's routine copies **Hunter Discovered Emails** into it every 30 minutes. Those emails are never verified and must never be used for sending.
+- Ember's Hunter config: `sourceEmailLimit` 10 (revision 2) and `maxVerificationsPerCompany` 1.
+- API rule: Ember rejects any `discoveredProperty` or other output mapping that isn't a dedicated Hunter field, with 400 `HUNTER_UNSAFE_MAPPING`. Never re-point Ember's output columns; copy into new columns with a sync instead.
 
 ---
 
@@ -315,7 +336,17 @@ If a connector is disconnected or unauthorized, report it (`api-issue-handling`)
 
 Card OCR on this box needs `tesseract`. It is lost on a box refresh. Before any card OCR, run `command -v tesseract || (sudo apt-get update && sudo apt-get install -y tesseract-ocr)` because a fresh box's package index can be empty. Box replacement removes tesseract. This is a run-start preflight for GW Email Editor (and any other bot doing card OCR).
 
+---
+
+**Skill text shortened on Dec 8 to fit 3,500 characters (rules unchanged; full text here):**
+- `api-access-guide` skill, Notion REST: "Subject, copy, **Test Arm** and **Preview Text** properties (any `Label:` line or empty Test Arm or Preview Text fails the 12b check, hold the row): blueprint. Replit/Claude stays read-only." (see the Cold Leads subject and Test Arm properties table above.)
+- `api-access-guide` skill: "connector only as fallback" (filtered REST via the shared limiter); Auth "**Bearer**" wording (header is `Authorization: Bearer ...`, above); helper `ember.sh`; Bearer (capital); Re-read `GET /hunter/account` before spending; Semrush "only blog keyword source (Brennan, Nov 24)"; X "Connect-card OAuth only"; "Use connected MCP tools; never scrape session tokens"; Resend "(blueprint)".
+- `notion-shared-rate-limit` skill: "Burst risk: `hunter-notion-save-recovery` (2026-11-24)."; "No time-of-day quiet windows (schedules are not pauses)." (see Rate limits above); "Log status, wait, `rate_limit_reason` if present, and the retry."; "Dedupe from the local snapshot (`db_rows.json`) and Prospect Page Codes from `prospect_codes_used.json`."; "Backfill and page-ID re-pulls: blueprint."; "Use REST plus the local snapshot for dedupe, codes, and pipeline checks. MCP is only for small filtered lookups (one company, one Status)."; "View mode untested."
+- `hunter-notion-save-recovery` and `api-issue-handling` shortened text: see blueprints/cold-email.md, moved-text appendix.
+
+
 ## Changelog
+- 2026-12-08 ~4:30 PM PT (sources: Grok Bot (Notion select options, tested Dec 7; Hunter held-save lessons from the `hunter-held-save-retry` run); GW Email Editor (editor repair step, query lag); Brennan decision relayed by Grok Bot (Dec 8 Hunter decision: Ember keeps saving, Unverified Emails, Hunter config, HUNTER_UNSAFE_MAPPING); none Brennan-verified; encoded via Skill Builder): Notion REST section gains the select-options rule (the API can't rename select/multi-select options, 200 with no change, tested on API versions 2025-09-03 and 2026-03-11, data-source and database endpoints; a partial options list in a schema PATCH deletes the options left out and changes option ids, as on Roofing Test Arm; fix: GET the full option list and send all of it back; rename in the Notion app by Brennan, or rewrite rows to a new option and delete the old one in the app later) and the query-lag rule (query results lag writes a few seconds; re-read each row right before writing). Ember section gains the Hunter held-save lessons (list held/uncertain jobs with `GET /hunter/workflow/jobs?attention=...`; 409 `HUNTER_BUSY` reconcile: 30–60 s backoff, up to 3 retries, then next run, not a failure; `recover-save` 500: at most 2 retries per run; conflicting stored results: never save by hand, leave at Email Lookup, needs attention; verifier 222 `verification_failed` + 0 domain-search emails: leave the row; routine delivers only to Brennan's chat) and Brennan's Dec 8 Hunter decision (Ember keeps saving Hunter results, `notionWriteback` `ember`, `external_transfer` off; rich_text **Unverified Emails** filled from Hunter Discovered Emails every 30 min by Grok Bot's routine, never verified, never used for sending; `sourceEmailLimit` 10 (revision 2), `maxVerificationsPerCompany` 1; 400 `HUNTER_UNSAFE_MAPPING` for non-dedicated output mappings, never re-point Ember's output columns). Added the Dec 8 skill-text-shortened list.
 - 2026-12-07 ~8:15 PM PT (Grok Bot follow-up; Brennan quotes relayed by Grok Bot 8:09 and 8:11 PM PT; Replit-prompt rule agent-reported; encoded via Skill Builder): added the Replit-prompt standing rule (nothing to Replit until Brennan has seen the exact prompt and said yes) and the flows/offer-numbers note (one flow per state and offer; filter State + Status = Ready to Send + Test Arm = N; offers numbered 1, 2, 3...; A=1 through E=5). Replaced "A to E is only the current set" with numbered offers.
 - 2026-12-07 ~8:10 PM PT (Brennan quote relayed by Grok Bot, Dec 7 8:07 PM PT; encoded via Skill Builder): outcome fields are written to Notion by Grok Bot from Ember's data (Ember and Replit don't write to Notion). Replaced wording: "never edit Ember's write-back fields" (shared hard rules and Don'ts), "Ember writes back Status ...", "Ember is still adding the write-backs", and "Test Arm (select, A to E)". Offers rotate (about 3,000 sends per offer); Test Arm must be one of the currently active offers. Details: `blueprints/cold-email.md` part E.
 - 2026-12-07 ~7:24 PM PT (Grok Bot operational decisions as setup owner, 7:23 PM PT; Brennan quotes relayed by Grok Bot; encoded via Skill Builder): added **Preview Text** (rich_text) to the 12a schema table (copywriter writes, editor checks, empty = hard fail) and a short note on Ready to Send (editor sets it itself), the unused old Send option, Test Arm and Offers Sent. Details in `blueprints/cold-email.md` part D.
