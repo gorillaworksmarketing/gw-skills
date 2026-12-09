@@ -38,6 +38,9 @@ The guard that declines a billed call because the free cap is reached is not an 
 
 ## Signed-out Maps
 
+**Maps discovery stability (Lead Research, Dec 8, from Grok Bot's diagnosis):** timeouts come from Chrome page buildup and Google Maps throttling long sessions, not memory. Load with waitUntil `commit` or `domcontentloaded`, 45 s timeout, then wait up to 30 s for the results feed. On timeout, close page and context and retry once in a fresh context; restart the browser after 2 timeouts in 15 minutes. Close every page in a finally block; alert if a context has more than 3 pages. Back off a random 60–120 s after a timeout; after 3 timeouts in 30 minutes, pause discovery 10 minutes while website extraction keeps running. Recycle the browser every 40 searches. Detail: blueprints/cold-email.md.
+
+
 If a "Sign in to get the best of Google Maps" box covers reviews, click Dismiss and never sign in. Scroll the reviews panel like a person. Headless Chrome must present a normal Chrome user agent, or Maps hides review counts. Detail: blueprints/cold-email.md.
 
 ## Reviews: first page, no cap (Brennan, Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10)
@@ -46,6 +49,7 @@ On both create and enrich, copy every review visible on the listing's first page
 
 
 ## Changelog
+- 2026-12-08 (Lead Research, from Grok Bot's diagnosis; encoded via Skill Builder): Maps discovery stability rules (commit/domcontentloaded, fresh-context retry, finally-close pages, backoff, recycle every 40 searches). Not a Brennan quote.
 - 2026-12-07 (encoded via Skill Builder): 300/day without exception is Brennan-verified (1:29 PM PT). Same-day catch-up is agent-reported. Catch-up uses the signed-out browser path after `freeRemaining` is 0, never billed calls over the free cap. Detail: blueprints/cold-email.md.
 - 2026-12-06 12:40 PM PT (GW Lead Research, implementation detail after a `maps_enrich.py` fix tested by `test_review_full_text.py`; encoded via Skill Builder; do not edit that code): expand each visible first-page review card in place (or read `.gbdaZe`) before copying; "See more reviews", the Search dialog, and paging stay off. Copied review text must never end in "…" or an ellipsis truncation. This fits Brennan's 4:11 first-page rule. Do not backfill the 71 cut-off Roofing rows created since Dec 5; Lead Research owns that. Detail: blueprints/cold-email.md.
 - 2026-12-04 4:26 PM PT (GW Lead Research code behavior, reported after the roofing code change; all 11 tests passed; encoded via Skill Builder): even/daily Places pacing is removed as current wording. Spend free Places credits while any remain, never go over, and open the signed-out browser path once `freeRemaining` is 0. This carries out Brennan's existing Nov 13 use-the-allowance-without-going-over rule. Old wording moved to history: "Use every free Places credit by 1 day before the window expires. Spread credits evenly; ramp Maps pulls in the final week if behind, staying under the limit." That even pacing held back free credits while the browser path waited for the allowance to reach 0, stalling both paths from Dec 1 to Dec 4. Also recorded as code: 300/day has no carry-over (every slot until 300; last slot until midnight PT); `zip_discover.py` covers 33,300 Census ZIPs with three terms (`roofing contractor`, `roofer`, `gutter`) and stops when no new results appear; Places API rows carry at most 5 reviews (API limit); Place ID is checked against the snapshot and with a live lookup before each insert.
