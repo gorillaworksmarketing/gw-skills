@@ -9,21 +9,21 @@ description: >-
   20 fence companies".
 ---
 # Cold email lead research
-Detail: blueprints/cold-email.md. Places: `gw-google-places-budget`. Never invent, guess, pay to enrich or send.
+Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 
 ## Scope
-**Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; finish the current state first; metro-first in-state (Dec 3; blueprint); never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
-**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day, no carry-over. Every ZIP via `zip_discover.py` (exhaust each; blueprint). No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
+**Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; metro-first in-state (Dec 3; blueprint); never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
+**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day, no carry-over. Every ZIP via `zip_discover.py`. No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
 
-**Dec 7 (blueprint):** 300 without exception (Brennan); same-day catch-up on browser, not billed; ZIP Search Log 1×/day; city from search ZIP; reviews never blank on 30+; no duplicates; lock/watchdog/crash log.
+**Dec 7–8 (blueprint):** 300 without exception; same-day catch-up on browser; ZIP Search Log 1×/day; city/state from the listing (searched-ZIP city only if Maps shows no location); reviews never blank on 30+; no duplicates; fencing skips TX/CO; own ZIP pointer; fencing cleanup Failed, never delete; ops, Hunter split, Maps stability.
 
 ## Pipeline
-1. **Find** one listing at a time. **Sources (Nov 25):** Google Maps and the company website only (forbidden sources: blueprint). No login.
+1. **Find** one listing at a time. **Sources (Nov 25):** Google Maps and the company website only (forbidden sources: blueprint).
 2. **Dedupe** the incremental snapshot (`last_edited_time`; no full rescans) by Place ID (insert: snapshot + live lookup; skip/merge; never a duplicate), then root domain, name, and phone (blueprint).
 2b. **Website + industry check (Nov 20), at create, not after copy:** never qualify on the name alone; check Maps category and website lead-in vs 12b before any row or Hunter. Vehicle/auto-glass: Other + HOLD (blueprint).
 3. **Qualify (Nov 25):** 30+ Maps reviews; fail only 29 or fewer or unknown (skip, no row). 
 4. **Prospect Page Code:** 12-char (blueprint), unique across 12b; collision: hold, report, never re-code; none on failed rows.
-5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". Short set never Failed. 30+ gate and blank-Reviews hold stay. Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
+5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". 30+ gate and blank-Reviews hold stay. Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
 5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull. Hunter only via Ember.
 Before discovery, check `EMBER_API_KEY` (env or secrets file); if unloaded, write `BLOCKED-ember-key.flag`, exit nonzero, report (never ask for a key); no discovery or browser fallback (blueprint).
 
