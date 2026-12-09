@@ -26,5 +26,5 @@ Ember owns the first Hunter→Notion write (step 7); if it fails, paid results c
 - Re-run Hunter, call `/hunter/workflow/run`, or spend credits to recover a missed Notion save.
 - Invent an email, or mark Verified when `usableEmails` is empty. No real names in public examples. Never use Unverified Emails.
 
-## Daily check, >10 Website Emails (Grok Bot; scoped exception, Brennan-approved 2026-11-25) (step 0c, separate)
-Ember holds >10-email rows before paid calls. Flag high-review Email Lookup rows waiting >24h. >10 source addresses only: trim Website Emails to the best 10 (owner/named, then info@), Status unchanged, Extraction Note; then Grok Bot may `POST /api/marketing/hunter/workflow/run` `{"pageIds":[...]}` (verify_email, search_domain; no Email Finder; no replay). Detail, Ember fixes: blueprint.
+## Daily check, >10 Website Emails (Grok Bot; scoped exception, Brennan-approved 2026-11-25) 
+Step 0c, separate from save recovery. Ember holds >10-email rows before paid calls. Flag high-review Email Lookup rows waiting >24h. >10 source addresses only: trim Website Emails to the best 10 (owner/named, then info@), Status unchanged, Extraction Note; then Grok Bot may `POST /api/marketing/hunter/workflow/run` `{"pageIds":[...]}` (verify_email, search_domain; no Email Finder; no replay). Detail, Ember fixes: blueprint.
