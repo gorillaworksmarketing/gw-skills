@@ -16,6 +16,7 @@ Spec: Brennan's Dec 15 request via the Executive Assistant (relayed). Depth: blu
 - Never publish, send, schedule or activate. Brennan publishes. No `publish_app`.
 - A page is linked only from a post-reply email, never from email 1 or the day-3 follow-up (Brennan, Dec 1). A positive reply gets the page and the page email goes out at once (agent-reported, Grok Bot relay of Brennan, Dec 7).
 - Never write Notion: Prospect Page URL is Ember's, landing page statuses are never set by bots, outcome fields are Grok Bot's.
+- **Who builds it (Brennan-verified Dec 15, 2026):** Ember's page builder, not GW Web Builder, builds the landing page and the email that go out after a positive cold-email reply. GW Web Builder still owns cloning the Replit niche sites.
 
 ## Inputs (GW Email Copywriter handoff)
 Subject, email copy, Preview Text, Test Arm (offer number), the exact approved offer wording from Ember's Offers & Proof, one verified hook with its source URL, approved proof only, industry, state. Check the 12b registry (`api-access-guide`): template MISSING means hold. Anything missing: hold and name it to the copywriter. Never fill a gap.

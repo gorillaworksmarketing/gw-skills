@@ -15,13 +15,13 @@ Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 **Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
 **Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day. Every ZIP via `zip_discover.py`. No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
 
-**Dec 7–15 (blueprint):** 300/day; ZIP log; listing City/State; reviews; no dups; fencing TX/CO skip; own ZIP pointer; cleanup Failed. Dec 9–15: no review screenshots, copy exactly; Hunter valid ≤6 mo = verified, extras Extra Email 1–9; judge by Hunter Evidence; location, pause, memory, crash, Maps, reboot, retry, social-URL ops.
 
 ## Pipeline
 1. **Find** one listing at a time. **Sources (Nov 25):** Google Maps and the company website only (forbidden sources: blueprint).
 2. **Dedupe** the incremental snapshot (`last_edited_time`; no full rescans) by Place ID (insert: snapshot + live lookup; skip/merge; never a duplicate), then root domain, name, and phone (blueprint).
 2b. **Website + industry check (Nov 20), at create, not after copy:** never qualify on the name alone; check Maps category and website lead-in vs 12b before any row or Hunter. Vehicle/auto-glass: Other + HOLD (blueprint).
 3. **Qualify (Nov 25):** 30+ Maps reviews; fail only 29 or fewer or unknown (skip, no row). 
+   **Limited view (Brennan-verified Dec 15, 2026):** When a Google Maps listing shows only a limited view, lead research may read the business's review count from Google Search. Copy the number exactly, the same as any review data.
 4. **Prospect Page Code:** 12-char (blueprint), unique across 12b; collision: hold, report, never re-code; none on failed rows.
 5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". 30+ gate and blank-Reviews hold stay. Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
 5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull.
