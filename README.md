@@ -15,6 +15,7 @@ The shared private skill library for Gorilla Works Marketing's GW bots. Bots sho
 | [cold-email-lead-research](skills/cold-email-lead-research/SKILL.md) | >- |
 | [community-mapping](skills/community-mapping/SKILL.md) | >- |
 | [competitor-content-mining](skills/competitor-content-mining/SKILL.md) | >- |
+| [ember-landing-page](skills/ember-landing-page/SKILL.md) | >- |
 | [facebook-group-post](skills/facebook-group-post/SKILL.md) | >- |
 | [gbp-post](skills/gbp-post/SKILL.md) | >- |
 | [gw-blog-to-social](skills/gw-blog-to-social/SKILL.md) | >- |
@@ -42,6 +43,7 @@ The shared private skill library for Gorilla Works Marketing's GW bots. Bots sho
 | [never-ask-for-connected-credentials](skills/never-ask-for-connected-credentials/SKILL.md) | >- |
 | [notion-shared-rate-limit](skills/notion-shared-rate-limit/SKILL.md) | >- |
 | [reddit-comment](skills/reddit-comment/SKILL.md) | >- |
+| [replit-site-clone](skills/replit-site-clone/SKILL.md) | >- |
 | [social-platform-research-brief](skills/social-platform-research-brief/SKILL.md) | >- |
 | [social-reply](skills/social-reply/SKILL.md) | >- |
 | [stat-sourcing-and-verification](skills/stat-sourcing-and-verification/SKILL.md) | >- |
