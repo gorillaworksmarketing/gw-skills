@@ -10,25 +10,31 @@ description: >-
   and connect the domain. Use it even if the request just says "set up the new site".
 ---
 # Replit site clone
-Spec: Brennan, Dec 15 11:21 AM PT, relayed by the Executive Assistant (not checked in his chat). Depth: blueprints/web-builder.md. Apply `api-access-guide`, `gw-brand-guidelines`, `gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`.
+Labels, depth, weekly loop: blueprints/web-builder.md. Apply `api-access-guide`, brand, content, claims, fact-check and QA skills.
 
-## Rules (Brennan's spec)
-- **No prompt approval for this clone job.** This replaces the general "Brennan approves the Replit prompt" rule for cloning only. Ember landing pages and every other Replit build still need his yes on the exact prompt.
-- A new domain means: copy **all** the code from the **most recently built** site at once. Always the newest; never ask which.
-- **Never publish** (`publish_app` is off limits). Brennan does DNS, domain connection and publishing. Never read, print or ask for secret values.
-- Change only the new clone. Never edit the source app.
+## Core rule (Brennan-verified, 11:21 AM PT): "ESPECIALLY the copying identically the format of other websites we've built."
+A clone keeps the source site's **format, layout, page structure, sections and design exactly the same**. **Only the text changes**: brand name, domain, copy and SEO metadata get original wording, so there is no duplicate content. Never change design, layout, colors or sections. In the logo, swap only the brand-name text.
+
+## Rules (Brennan's spec, relayed)
+- **No prompt approval for this clone job** (replaces the general rule for cloning only). Ember landing pages and all other Replit builds still need his yes on the exact prompt.
+- New domain: copy **all** the code of the **most recently built** site at once. Always the newest; never ask.
+- **Never publish** (no `publish_app`). Brennan does DNS, domain connection and publishing. Never read, print or ask for secret values.
+- Edit only the new clone, never the source app.
 
 ## Pointer
-Private file: `/cursor/stores/store-64a113bb-11d0-4ce0-98d5-988465b287d9/web-builder/most-recent-site.md` (domain plus replId; replIds never go in the public repo). Read it first, and confirm the replId with `search_apps` (`resolve_app_by_name` or `list_apps` if it fails). If Brennan names a newer site, use that one. **After each clone, set the pointer to the new site** (domain, replId, date) and keep the old row as history.
+Private file: `/cursor/stores/store-64a113bb-11d0-4ce0-98d5-988465b287d9/web-builder/most-recent-site.md` (no replIds in the repo). Read it first; confirm the replId with `search_apps`. If Brennan names a newer site, use it. **After each clone, set the pointer to the new site** (domain, replId, date); old row stays as history.
 
 ## Steps
-1. **Source:** pointer replId. Read its files (`list_app_files`, `read_app_file`, text under about 100 KB): replit.md, package.json, routes, sitemap, robots, blog code, forms, env names.
-2. **Clone:** `create_app_from_prompt` with `sourceReplId`, `app_stack` "react_website", `userSpecifiedAppName` only if Brennan said it, `appDescription` (the new domain, brand and the rewrite brief). Never guess the app URL; call it ready only after the preview URL returns.
-3. **Rewrite everything** (via `update_app_using_prompt` on the clone): brand name, logo, colors, favicon, headlines, body copy, CTAs, meta titles and descriptions, schema, OG and Twitter tags, canonical, blog posts, city and industry pages, contact info (Brennan's only; never invent), legal pages, alt text, slugs. **Never raw-copy text.** Every page gets original copy, with GW Blog Research supplying original text. Keep the site's purpose: presenting email and direct mail offers. "Showcase" stays banned.
-4. **Reconnect:** a remix copies secret values (if Brennan can edit them) and database rows (if he can view them), but never integrations. Reconnect Ember, analytics, forms and blog auto-publish. Check each secret name and URL points at the new site, not the old one. Copied posts, leads and form rows are old-site data: remove or rewrite.
-5. **Blog and SEO:** blog auto-publishes to the new site only; sitemap.xml and robots.txt use the new domain; self-referencing canonicals; no old domain anywhere; unique titles and descriptions.
-6. **Check:** claim table (`gw-fact-check`), no prices, `gw-qa-gate` PASS on the copy.
-7. **Ping Brennan once:** the preview URL (as returned), what changed, and his checklist: connect the domain, set DNS, publish, secrets to review by name, Search Console and analytics. Then update the pointer. After he publishes, verify with read-only GETs (homepage, /sitemap.xml, /robots.txt, one post).
+1. **Clone:** read the source's files (`list_app_files`, `read_app_file`), then `create_app_from_prompt` with `sourceReplId`, `app_stack` "react_website", `userSpecifiedAppName` only if Brennan said it, `appDescription` (domain, brand, core rule, text brief). Never guess the app URL.
+2. **Rewrite all text, nothing else** (`update_app_using_prompt` on the clone): brand name (and brand-name text in the logo), headlines, body, CTAs, meta titles and descriptions, schema, OG and Twitter tags, blog posts, city and industry pages, contact info (Brennan's only), legal pages, alt text, slugs. **Never raw-copy.** GW Blog Research can supply text. Keep the purpose: presenting email and direct mail offers; "showcase" stays banned.
+3. **Reconnect:** a remix copies secret values and database rows, never integrations. Reconnect Ember, analytics, forms, blog auto-publish; every secret name and URL must point at the new site. Copied posts, leads and form rows are old-site data: remove or rewrite.
+4. **SEO:** auto-publish to the new site only; sitemap, robots, canonicals on the new domain, no old domain; unique titles and descriptions.
+5. **Check:** `gw-fact-check` table, no prices, `gw-qa-gate` PASS, layout matches the source.
+6. **Ping Brennan once** (preview URL, changes, his checklist in the blueprint), update the pointer, verify read-only after he publishes.
 
-## Learning loop
-Weekly with GW Analytics: log clones, duplicate-content flags and fixes in the blueprint changelog.
+## Lessons (GW Web Builder, agent-reported)
+- Keep `appDescription` under 24,000 characters; a failed call may leave a raw copy of the source: check `list_apps` after a failure and flag it.
+- Price figures (calculator salaries, ranges) become plain labels; same section, id and layout.
+- The booking-service and ember-proxy allow-lists may lack the new `.replit.app` preview and domain; check and flag.
+- `BLOG_ADMIN_SECRET` does not carry over, but auto-publish may still work via the fixed token hash. Verify anyway; no hash or secret in the repo.
+- Internal names (mailroofers, roofing-inquiries, folders, packages) stay; only user-facing text changes.
