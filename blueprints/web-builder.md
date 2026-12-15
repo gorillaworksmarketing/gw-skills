@@ -17,6 +17,10 @@ status: DRAFT v1 (Dec 15 2026). Requested by Brennan, relayed by the Executive A
 ## Core rule: copy the format identically, change only the text (Brennan-verified, Dec 15, 11:21 AM PT)
 "ESPECIALLY the copying identically the format of other websites we've built." A clone keeps the source site's **format, layout, page structure, sections and design exactly the same**. **Only the text changes**: the brand name, domain, copy and SEO metadata get original wording, so there is no duplicate content. Nothing else is touched: no redesign, no new or removed sections, no reordering, no new colors. In the logo, only the brand-name text is swapped. This sits above every other clone step; if a step below appears to ask for a design, layout, color or section change, the core rule wins. The only exception is the no-prices rule (see Lessons): price figures become plain labels inside the same section.
 
+## Failed or partial create: fix the existing app, never make a second one (Brennan-verified, Dec 15, 2:19 PM PT)
+Brennan's own message in GW Web Builder's chat, Dec 15, 2026, 2:19 PM PT (verified): "you don't need to make a full on new app... you can always just update the preexisting one... in the future don't just make a full on new app when you mess up."
+Meaning: if a Replit create or remix call fails, times out, or leaves a partial or raw copy, fix and update that existing app (`update_app_using_prompt`). Never create a second app to retry. If a duplicate app was already created by mistake, tell Brennan; the bot never deletes apps itself (Brennan deleted the extra one himself).
+
 ## Scope and hard rules
 1. The bot builds drafts. It never publishes, never calls `publish_app`, never does DNS or domain connection, never sends, schedules or activates email. Brennan does DNS, domain connection and publishing.
 2. **Clone job:** no prompt approval (Brennan's spec). **Landing-page job and anything else on Replit:** Brennan sees the exact prompt, every field word for word, and says yes first. Any edit to the prompt means asking again. A yes relayed by another bot is not approval.
@@ -86,7 +90,8 @@ appDescription: "Create a private copy of the source site for the domain example
 
 ## Lessons from the fencingmailpros.com clone (GW Web Builder, Dec 15; agent-reported, not tested by Skill Builder)
 These are in the skill's Lessons list (1 to 5) and detailed here.
-1. **Prompt size.** `create_app_from_prompt` fails when `appDescription` is above about 24,000 characters (Web Builder's number). Keep the prompt under that: trim instructions, never copy. A failed call can leave a raw copy of the source behind (Web Builder's first attempt left a stray app that was a raw copy of the source). After any failure, run `list_apps` or `search_apps` for the new name, flag a leftover to Brennan, and never build on it. The connector has no delete tool, so Brennan removes it in Replit. Web Builder's draft said a failed call "creates nothing"; the newer relay and Web Builder's own chat say a raw copy can remain, so the skill follows that.
+1. **Prompt size.** `create_app_from_prompt` fails when `appDescription` is above about 24,000 characters (Web Builder's number). Keep the prompt under that: trim instructions, never copy. A failed call can leave a raw copy of the source behind (Web Builder's first attempt left a stray app that was a raw copy of the source). After any failure, run `list_apps` or `search_apps` for the new name, flag a leftover to Brennan, and never build on it (superseded Dec 15, 2:19 PM PT: Brennan's rule above says to fix and update that existing app, and never make a second app). The connector has no delete tool, so Brennan removes it in Replit. Web Builder's draft said a failed call "creates nothing"; the newer relay and Web Builder's own chat say a raw copy can remain, so the skill follows that.
+   **Fix the existing app (Brennan-verified, Dec 15, 2:19 PM PT):** "you don't need to make a full on new app... you can always just update the preexisting one... in the future don't just make a full on new app when you mess up." When a create or remix call fails, times out, or leaves a partial or raw copy, fix and update that existing app. Never create a second app to retry. If a duplicate app was already created by mistake, tell Brennan; never delete apps yourself.
 2. **Price figures.** The source's cost calculator (OutreachCostCalculator: salary and price figures, a range) breaks the no-prices rule. Keep the section, id and layout; replace the numbers with plain labels. This is the one place the no-prices rule changes something other than text-for-text; the section stays.
 3. **Origin allow-lists.** The new app's `.replit.app` preview origin and the new domain may be missing from the booking service and the Ember proxy allow-lists (in the source: booking-service ORIGINS and ember-proxy SITE_ORIGINS, per Web Builder). Until added, booking and Ember pages can return 403 on the new site. Check both after the clone and flag gaps to Brennan; also check whether Ember must allow the new domain on its side. Update those lists' tests if the clone changes them.
 4. **Blog auto-publish.** `BLOG_ADMIN_SECRET` does not carry over, but auto-publish still works through the fixed token hash in the source code. Verify auto-publish anyway (admin posts route returns 401 without a token and 200 with it; status only). Never write the hash or any secret value in the repo, a blueprint, a log or a ping.
@@ -130,7 +135,26 @@ Publish; connect a domain or set DNS; send, schedule or activate email; read or 
 2. UTM: the cold-email `utm_source` value and page campaign type.
 3. Does a new clone always become the "most recent" for the next domain, or only when Brennan says so? (The skill assumes always, per his "always uses the newest site".)
 
+### Moved from the skill, word for word (Dec 15, 2026, to keep the skill body at or under 3,500 characters)
+From `replit-site-clone`, the Pointer section:
+
+## Pointer
+Private file: `/cursor/stores/store-64a113bb-11d0-4ce0-98d5-988465b287d9/web-builder/most-recent-site.md` (no replIds in the repo). Read it first; confirm the replId with `search_apps`. If Brennan names a newer site, use it. **After each clone, set the pointer to the new site** (domain, replId, date); old row stays as history.
+
+From `replit-site-clone`, step 2:
+
+2. **Rewrite all text, nothing else** (`update_app_using_prompt` on the clone): brand name (and brand-name text in the logo), headlines, body, CTAs, meta titles and descriptions, schema, OG and Twitter tags, blog posts, city and industry pages, contact info (Brennan's only), legal pages, alt text, slugs. **Never raw-copy.** GW Blog Research can supply text. Keep the purpose: presenting email and direct mail offers; "showcase" stays banned.
+
+From `replit-site-clone`, step 3:
+
+3. **Reconnect:** a remix copies secret values and database rows, never integrations. Reconnect Ember, analytics, forms, blog auto-publish; every secret name and URL must point at the new site. Copied posts, leads and form rows are old-site data: remove or rewrite.
+
+From `replit-site-clone`, Lessons:
+
+- Internal names (mailroofers, roofing-inquiries, folders, packages) stay; only user-facing text changes.
+
 ## Changelog
+- 2026-12-15 (Brennan's own message in GW Web Builder's chat, 2:19 PM PT, verified; encoded via Skill Builder): added the rule to fix and update the existing app when a Replit create or remix call fails, times out, or leaves a partial or raw copy, and never create a second app to retry; a duplicate created by mistake is reported to Brennan, and the bot never deletes apps. Added near the core rule and in lesson 1 of `replit-site-clone` and in this blueprint; lesson 1's earlier "never build on it" is marked superseded. To stay within the 3,500-character skill body, the Pointer section, step 2, step 3 and the internal-names lesson of `replit-site-clone` were moved word for word into "Moved from the skill" above.
 - 2026-12-15 11:55 AM PT (Brennan's own message in GW Web Builder's chat, 11:21:50 AM PT, verified; lessons GW Web Builder, agent-reported; encoded via Skill Builder): added the core rule (identical format, layout, page structure, sections and design; only text changes) at the top of `replit-site-clone` and in this blueprint; removed color palette, favicon, logo redesign and OG image from the rewrite inventory (only the brand-name text in the logo is swapped); added the five fencingmailpros.com lessons and the merged draft items; recorded what was not merged and why.
 - 2026-12-15 11:21 AM PT (Brennan's clone spec, relayed by the Executive Assistant; encoded via Skill Builder): clone job copies the most recently built site at once, with no prompt approval (overrides the general rule for cloning only), pings Brennan when ready, rewrites all text as original, keeps a private most-recent-site pointer.
 - 2026-12-15 (Brennan's request via the Executive Assistant; encoded via Skill Builder): v1 created with skills replit-site-clone and ember-landing-page; tool names and parameters read from the connector's declarations; remix behavior follows the tool description (secret values and data copied, integrations not).
