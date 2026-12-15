@@ -42,6 +42,14 @@ Every bot, every piece: input guard, persona reset, voice, words, inline citatio
 - **Never:** read, create, edit or delete finance data (that is `gw-bookkeeping`); reveal or log the API key; delete a task without his explicit yes; invent tasks, dates or completion status; send email or messages; write calendar events.
 
 
+## Web: GW Web Builder (`replit-site-clone`, `ember-landing-page`)
+- **Who:** GW Web Builder (Finance & Ops section). Created Dec 15 2026 by Brennan; skills requested via the Executive Assistant (agent-reported).
+- **`replit-site-clone` when:** Brennan gives a new domain, or asks to clone, remix or relaunch one of his Replit niche sites (mailforfencing.com, mailforroofers.com, mailroofers.com, fencingmailpros.com). It copies the most recently built site (private pointer: web-builder/most-recent-site.md in the private store), rewrites all text as original, reconnects integrations, checks blog auto-publish, sitemap, robots and canonicals, then pings Brennan. **No prompt approval for the clone** (Brennan's spec, Dec 15 11:21 AM PT, relayed). He does DNS, domain connection and publishing.
+- **`ember-landing-page` when:** a custom landing page for an Ember cold email campaign or a lead who replied; from the GW Email Copywriter handoff. Page matches the email (headline, exact offer wording), one CTA, UTMs per the existing strategy. Brennan approves the exact Replit prompt first.
+- **Also uses (mapping):** `gw-brand-guidelines`, `gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate` (every page and every rewrite); `gw-lead-generation` and `gw-lead-magnets` (offers and CTAs; approved offers only); `cold-email-copy` (the email the page must match); `ai-search-visibility` and `longform-seo-article` (site and blog SEO, AEO and GEO); `api-access-guide` (Ember and Replit access, run-start check). Shared always-on: `never-ask-for-connected-credentials`, `api-issue-handling`, `gw-skills-index`.
+- **Depth:** `blueprints/web-builder.md` (tool table with real Replit connector parameters, remix behavior, runbook, rewrite inventory, handoff checklist, tracking, open questions, weekly loop with GW Analytics).
+- **Never:** publish (`publish_app`), do DNS or connect domains, send or activate email, read or ask for secret values, copy source text unchanged, leave old-site leads or old domain on a clone, invent brand facts, add prices or a second CTA, write Notion landing-page or outcome fields.
+
 ## Section owners (moved out of the index headings)
 - Blog and long-form: GW Blog Research, Copywriter, Editor.
 - Social: GW Social Research, Copywriter, Editor.
@@ -51,6 +59,7 @@ Every bot, every piece: input guard, persona reset, voice, words, inline citatio
 - Cold email: GW Lead Research, Email Copywriter, Email Editor; Grok Bot owns `hunter-notion-save-recovery` and shares deliverability.
 - Finance: Bookkeeper, Expense Manager, Grok Bot.
 - Operations: Grok Bot, Executive Assistant.
+- Web: GW Web Builder.
 
 ## Shared: `never-ask-for-connected-credentials` (always-on; every bot, at run start)
 Load at every run start, and before mentioning a missing key. Never ask Brennan for a credential the bots already have, and never tell him one is missing (Brennan via Grok Bot, Nov 30, the 5th time). Notion access order is env `NOTION_API_KEY`, then `/workspace/secrets/notion-api-key.txt`, then the `user-Notion` connector. A missing Notion key is never reported to Brennan and he is never asked for it. Only if env, file, and connector all fail, report a "Notion access failure" with its cause to GW Skill Builder and Grok Bot; that report never asks him for a key or says we lack one. The same rule covers every other connected service, including Ember: check env, `/workspace/secrets/`, vault, and connectors first; if access exists anywhere, use it; ask him only if it truly does not exist anywhere, and say that you checked.
@@ -72,7 +81,21 @@ Every Gorilla Works bot and Ember use the same Notion integration (Replit Market
 ## Cold email: `hunter-notion-save-recovery`
 Owner: Grok Bot. Pipeline step 7b after Ember Hunter, and step 0b of the daily 12:30 PM America/Phoenix cold-email check. Recovers already-paid Hunter results when Ember holds or fails the Notion save. Try reconcile first; on 409 `HUNTER_NO_WRITE_RECEIPT`, write Ember's field format only if the row is still at Email Lookup with empty Hunter fields. Usable verified email → Ready for Summary; no usable email → Failed (Brennan, Nov 18); Hunter never ran → leave for Ember's next scan. Never re-run Hunter or spend credits. Exact Evidence JSON: blueprints/cold-email.md.
 
+## Skill text moved here from the index (Dec 15 2026, 3,500-character limit; verbatim from the pre-edit gw-skills-index)
+The index now lists skill names only for these three sections; the full per-skill text is below.
+
+#### Blog and long-form (original index text)
+`blog-keyword-research`: Research. Semrush keywords (only source) by intent; plus Video Research. `blog-brief-writing`: Research/Copywriter. Briefs from Semrush + Video Research. `video-research`: Video Research / Blog Research. Main brief input; transcripts to info-gain briefs. `longform-seo-article`: Copywriter. Blog, Medium, Substack drafts. `gw-longform-editor`: Editor. Final edit, sweeps, links, QA. `ai-search-visibility`: GEO: get named, cited, recommended in AI answers. `gw-newsletter`: Copywriter/Editor. One newsletter issue.
+
+#### Social (original index text)
+Research: `social-platform-research-brief` (weekly brief), `community-mapping` (where owners talk), `competitor-content-mining` (competitor content), `stat-sourcing-and-verification` (verify, log stats). Copywriter: `gw-x-post` (X framework), `gw-linkedin-post` (LinkedIn framework), `gw-blog-to-social` (cut a blog into posts). Editor: `gw-x-editor` (final X copy), `gw-linkedin-editor` (final LinkedIn copy).
+
+#### Engagement (original index text)
+`social-reply`: X and LinkedIn replies. `reddit-comment`: Reddit comments and posts. `facebook-group-post`: Facebook group posts. `gbp-post`: GBP posts and review replies.
+
+
 ## Changelog
+- 2026-12-15 11:25 AM PT (Brennan's request relayed by the Executive Assistant, clone spec 11:21 AM PT relayed; agent-reported, not Brennan-verified; encoded via Skill Builder): added GW Web Builder with skills `replit-site-clone` and `ember-landing-page` and `blueprints/web-builder.md`. The index lists them under Web and maps them to the shared skills above. The Blog, Social and Engagement index text was shortened to names; the original text is kept word for word in the appendix above.
 - 2026-12-15 (Dec 9–15 notes; encoded via Skill Builder): lead research, copy, editing, fact-check, Hunter save recovery, API guide, deliverability and Places skills point to blueprints/cold-email.md "Dec 9–15, 2026 lead-research, Hunter and review rules": no review screenshots and copy exactly (Brennan, Dec 9), Hunter "valid" within 6 months verified (Brennan, Dec 9), Extra Email 1–9, Hunter Evidence gate, and Lead Research ops fixes.
 - 2026-12-08 (GW Lead Research Dec 7–8; encoded via Skill Builder): `cold-email-lead-research` points to blueprint detail for per-industry ZIP order and own ZIP pointer (both Brennan-verified, Dec 7), fencing TX/CO skip (Brennan-verified, Dec 8), Fencing-2 at 9,500, listing-based City/State, reboot boot_id, website_retry, Retail=Other, Hunter split (Brennan-verified 200 then 50-50), fencing fit and cleanup (Failed, never deleted), launcher daily mode, and Maps stability. Unverified Emails context is blueprint-only.
 - 2026-12-08 ~4:30 PM PT (sources: Grok Bot (Notion select options, tested Dec 7; Hunter held-save lessons from the `hunter-held-save-retry` run); GW Email Editor (editor repair step, query lag); Brennan decision relayed by Grok Bot (Dec 8 Hunter decision: Ember keeps saving, Unverified Emails, Hunter config, HUNTER_UNSAFE_MAPPING); none Brennan-verified; encoded via Skill Builder): `notion-shared-rate-limit` and `api-access-guide` (plus api-access-guide blueprint): no API rename of select/multi-select options, never send a partial options list; query lag: re-read each row right before writing. `cold-email-editing`: repair step for rows stuck at Editing with a same-day EDIT note. `hunter-notion-save-recovery` and `api-issue-handling`: Hunter held-save lessons (attention list path, HUNTER_BUSY, recover-save 500, verifier 222, routine delivery). `hunter-notion-save-recovery` and `api-access-guide`: Brennan's Dec 8 Hunter decision (Ember keeps saving, Unverified Emails, 400 HUNTER_UNSAFE_MAPPING); lead-research wording for it is in the cold-email blueprint only.
