@@ -307,8 +307,10 @@ def check(text, channel, draft=False, subject=None, company=None, preview=None):
         add("platform", "fail", "Twitter", low.find("twitter"), "said 'Twitter' or 'tweet'; say 'X' and 'post'")
     if channel == "x-reply" and len(text.strip()) >= 240:
         add("platform", "fail", str(len(text.strip())), None, f"reply is {len(text.strip())} characters; X replies must be under 240")
-    if channel == "linkedin" and text.strip() and "@gorilla works marketing" not in text.strip().splitlines()[0].lower():
-        add("platform", "fail", "line 1", 0, "line 1 is missing the @Gorilla Works Marketing mention; add it on top")
+    # Dec 9 2026 (Brennan-verified, 9:26 AM PT): no @Gorilla Works Marketing self-tag on LinkedIn line 1.
+    # Tagging other companies (e.g. Cold Leads @Company posts) is unchanged.
+    if channel == "linkedin" and text.strip() and "@gorilla works marketing" in text.strip().splitlines()[0].lower():
+        add("platform", "fail", "line 1", 0, "line 1 tags @Gorilla Works Marketing; remove the self-tag (Dec 9 2026 rule)")
     if channel == "cold-email":
         for match, idx, err in body_label_issues(text):
             add("cold_email_label", "fail", match, idx, err)

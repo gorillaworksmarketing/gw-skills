@@ -2,8 +2,7 @@
 name: gw-linkedin-editor
 description: >-
   Use when turning a LinkedIn framework or draft into the final Gorilla Works
-  post for Brennan's profile or the company page, with mention, keyword-led
-  hook, line breaks, bar, CTA, humanizer pass, and QA. This is GW Social
+  post for Brennan's profile or the company page, with keyword-led hook, line breaks, bar, CTA, humanizer pass, and QA. This is GW Social
   Editor's (fbaef014-a2d0-4dc1-820c-12fa3f64155b) LinkedIn skill. Use it even if
   the request doesn't name the skill.
 ---
@@ -11,7 +10,7 @@ description: >-
 Platform rules: blueprints/linkedin.md; patterns: blueprints/swipe/linkedin.md; voice: research/linkedin-voice-brennan.md; editor brief: team/editor-brief.md. Apply `gw-brand-guidelines`, `gw-content-rules`, `gw-claims-guardrails`, then `gw-qa-gate`.
 
 ## Steps
-1. **Line 1:** a real @Gorilla Works Marketing mention. Then a keyword-led hook that makes the topic clear in the first 1-2 lines.
+1. **Line 1:** a keyword-led hook that makes the topic clear in the first 1-2 lines. **No self-tag** of @Gorilla Works Marketing, on Brennan's profile or the company page (Brennan-verified, Dec 9 9:26 AM PT: "On LinkedIn stop tagging my own company... The first line. No more."; blueprint). Posts that tag other companies stay as they are.
 2. **Format:** short lines, a blank line between thoughts, mobile-first; emojis few and purposeful (one marker type per list); no hashtags.
 3. **Body:** 1-3-1 or a numbered list with Title Case mini-headers and 2-4 short lines each; 150-350 words by default (list posts up to about 450).
 4. **Voice:** Brennan's analytical, confident, blunt style; hard numbers (approved or with V/S stat IDs only).

@@ -12,6 +12,14 @@ CO='Discount Example Roofing'
 [ "$(t python3 $B --channel cold-email --subject "$SUB" --company "$CO" --file s1-cold-email-sample.txt)" = 0 ] || { echo FAIL s1; ok=0; }
 [ "$(t python3 $B --channel facebook --file s2-facebook-door-hangers.txt)" = 0 ] || { echo FAIL s2; ok=0; }
 [ "$(t python3 $B --channel linkedin --file s3-bad-linkedin.txt)" = 1 ] || { echo FAIL s3; ok=0; }
+# LinkedIn self-tag (Dec 9 2026): a post without the @Gorilla Works Marketing self-tag passes the platform check;
+# line 1 tagging @Gorilla Works Marketing fails; tagging another company on line 1 is fine.
+printf 'Roofing direct mail: how to use your last 10 customers to pick who to mail next.\n\nShort line.\n' > /tmp/li-no-self.txt
+printf '@Gorilla Works Marketing\nRoofing direct mail: how to use your last 10 customers.\n' > /tmp/li-self.txt
+printf '@Example Roofing Co\nRoofing direct mail for local owners.\n' > /tmp/li-other.txt
+python3 $B --channel linkedin --file /tmp/li-no-self.txt | grep -q "self-tag" && { echo FAIL li-no-self; ok=0; }
+python3 $B --channel linkedin --file /tmp/li-self.txt | grep -q "remove the self-tag" || { echo FAIL li-self; ok=0; }
+python3 $B --channel linkedin --file /tmp/li-other.txt | grep -q "self-tag" && { echo FAIL li-other; ok=0; }
 [ "$(t python3 $B --channel blog --draft --file s4-blog-draft-cited.md)" = 0 ] || { echo FAIL s4; ok=0; }
 [ "$(t python3 $B --channel cold-email --subject "$SUB" --company "$CO" --file s5-cold-email-price-in-review.txt)" = 0 ] || { echo FAIL s5; ok=0; }
 [ "$(t python3 $B --channel cold-email --subject "$SUB" --company "$CO" --file s8-cold-email-subject-in-body.txt)" = 1 ] || { echo FAIL s8; ok=0; }

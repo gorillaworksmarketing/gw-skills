@@ -8,36 +8,31 @@ description: >-
 ---
 # API issue handling (all bots)
 
-Brennan's rule (2026-11-24): every API access issue must be reported to Brennan or handled with a documented fix in the skills. Never leave one silent. How to call each API: `api-access-guide`.
+Brennan (2026-11-24): every API access issue is reported to Brennan or handled with a documented skill fix. Never leave one silent. Calls: `api-access-guide`.
 
 ## 1. Classify
-- **Auth / missing key:** 401, 403, or key unset. Notion: `never-ask-for-connected-credentials` (Brennan via Grok Bot, Nov 30) — env, then file, then connector; never ask him for a Notion key. All fail: report a Notion access failure to Skill Builder and Grok Bot. Other keys: check env, `/workspace/secrets/`, vault, connectors; ask only if it exists nowhere. Fallback: `api-access-guide`.
-- **Rate limit:** 429.
-- **Quota or allowance:** exhausted credits, "allowance unavailable," or a cap reached, including Notion connector `usage_limit_reached`. A declined billed Places call is no outage.
-- **Timeout or connection:** timeouts, connection reset, incomplete response.
-- **4xx bad input:** 400, 404, 409 (other than a documented conflict you already handle), or a validation error. On `data_source_not_found`, re-copy the ID from guide 12b before reporting (`api-access-guide`). A 400 'does not match filter status' = wrong `select`/`status` type, not an outage.
-- **5xx server:** 500–504 or an upstream outage.
+- **Auth/missing key:** 401, 403, key unset. Notion (`never-ask-for-connected-credentials`, Nov 30): env, file, connector; never ask him for a Notion key; all fail: report to Skill Builder and Grok Bot. Other keys: env, secrets file, vault, connectors; ask only if nowhere. Fallback: `api-access-guide`.
+- **Quota/allowance:** exhausted credits, "allowance unavailable", cap, `usage_limit_reached`. A declined billed Places call is no outage.
+- **4xx:** 400, 404, 409 (unless a handled documented conflict), validation error. On `data_source_not_found`, re-copy the ID from 12b, then report. A 400 'does not match filter status' = wrong `select`/`status` type, not an outage.
+- **Timeout/connection/5xx:** timeout, reset, incomplete response; 500–504.
 
 ## 2. Safe handling
-- **Retry with backoff** on 429 (wait `Retry-After`), 5xx, and timeouts — only if safe to repeat: a free read, or a write with an Idempotency-Key or confirmed not landed. Transient Notion reads: 3x backoff; one IncompleteRead must not abort a run.
-- **Never retry a write blindly.** Re-read first. Many APIs (Notion too) lack an Idempotency-Key; a second PATCH can duplicate or overwrite.
-- **Never retry a paid call** that may already have been charged (Google Places lookups; Hunter verify or search). A failed Places call still uses a credit (`gw-google-places-budget`). No Hunter re-run for a missed Notion save (`hunter-notion-save-recovery`).
-- **Never rotate or revoke keys.** Never print or log API keys.
+- **Retry with backoff** on 429 (`Retry-After`), 5xx, timeouts, only if safe: a free read, or a write with an Idempotency-Key or confirmed not landed. Transient Notion reads: 3x; one IncompleteRead must not abort a run.
+- **Never retry a write blindly.** Re-read first; many APIs lack Idempotency-Key, so a second PATCH can duplicate or overwrite.
+- **Never retry a paid call** that may have been charged (Places; Hunter verify/search). A failed Places call still costs a credit (`gw-google-places-budget`). No Hunter re-run for a missed Notion save (`hunter-notion-save-recovery`).
+- **Never rotate/revoke keys** or print/log them.
 - **No credit purchases** (exhausted allowance: stop, escalate).
 
 ## 3. Escalate to Brennan
-Auth failures: see classify (Notion access failures go to Skill Builder and Grok Bot). Also escalate when quota or allowance is exhausted; a bug in his apps (Ember, finance app, others); or data is lost or held. **Replit prompts (agent-reported, Grok Bot Dec 7 8:10 PM PT):** none until Brennan saw the exact prompt and said yes. Include the API, the error class, America/Phoenix times, and what you already tried.
+Escalate: auth failures (classify); quota exhausted; bug in his apps; data lost or held. **Replit prompts (Grok Bot, Dec 7):** none until Brennan saw the exact prompt and said yes. Include API, error class, times, what you tried.
 
-## 4. After a fix
-Send the cause and fix to GW Skill Builder for the skill (and blueprint). A one-off script is not the lasting record.
+## 4. After a fix; 5. Log
+Send cause and fix to GW Skill Builder (skill/blueprint); a one-off script is not the lasting record. Log start/end (America/Phoenix), endpoint, code, outcome; no secrets or prospect emails.
 
-## 5. Log with times
-Record start/end (America/Phoenix), endpoint, status/error code, outcome. No secrets or prospect emails.
+## Hunter held saves (Dec 7–8; blueprint)
+`/hunter/workflow` lists only the latest 50: use `/hunter/workflow/jobs?attention=...`. Reconcile 409 `HUNTER_BUSY`: 30–60 s backoff, ≤3 retries, then next run (not a failure). `recover-save` 500 (interrupted, stored result): ≤2 retries/run; conflicting stored results: never save by hand, leave at Email Lookup, needs attention. Verifier 222 + 0 domain-search emails: leave the row. Routine reaches only Brennan's chat: logs/flags API issues; Grok Bot forwards to Skill Builder.
 
-## Hunter held saves (Grok Bot, Dec 7–8; blueprint)
-- `GET /hunter/workflow` returns only the latest 50 jobs and ignores paging; list held/uncertain jobs with `GET /hunter/workflow/jobs?attention=...`.
-- 409 `HUNTER_BUSY` on reconcile: back off 30–60 s, ≤3 retries, then next run (not a failure).
-- `recover-save` 500 (interrupted held/reading, stored result): ≤2 retries per run; stored results conflict: never save by hand, leave at Email Lookup, needs attention. Verifier 222 `verification_failed` + 0 domain-search emails: leave the row alone.
-- The routine reaches only Brennan's chat: it logs API issues and flags them in its summary; Grok Bot forwards them to Skill Builder.
-
-Examples: blueprints/api-access-guide.md.
+## Ember, sending gate, 811 (Grok Bot; blueprint)
+- **Ember Dec 9:** InboxKit reads 15–25 s/mailbox; `/inbox/sync` async (202): poll `GET /sending`. Save 409 + Retry-After: retry, GET variant, confirm subject/body before activating. Replit prompts: no DB schema changes. After activating one industry, re-check both approvals.
+- **Gate Dec 14:** `sentToday` 0 and `pendingNewQueued` = cap: read `gateFailures`, `lastDeliveryWorkerTickAt`; tick >~5 min old = stalled. Follow-up-first deferring Email 1s is expected.
+- **811** (no skill): planned worker restart: write a marker first; crash governor ignores that exit while fresh (<5 min). HTML 403 on ticket ingest = Google edge (app errors are JSON), not auth: never rotate keys or ask Brennan. `push.py` halves and retries 403/500; one pusher at a time (flock).

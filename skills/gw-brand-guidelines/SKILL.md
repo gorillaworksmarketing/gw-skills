@@ -29,7 +29,7 @@ Bold, direct, plain, specific, confident, honest (§3). Answer first, one reader
 Flesch-Kincaid (`brand_check.py`): grade 6-7 on every channel; fail over 7.
 
 ## 6. Channel formats
-§8 (cold email slots, blog AEO layout, LinkedIn mention on line 1, X rules, Facebook text-only, Reddit disclosure, Quora answer-first). All: one CTA, logged UTM links, industry mix, 75/25 value.
+§8 (cold email slots, blog AEO layout, LinkedIn: no GW self-tag (Dec 9), X rules, Facebook text-only, Reddit disclosure, Quora answer-first). All: one CTA, logged UTM links, industry mix, 75/25 value.
 
 ## 7. Inline citations
 Drafts: a marker after every claim, `[S:ID]`, `[src: URL]`, or `[fact: name]`, matching the `gw-fact-check` claim table. Finals: name the third-party source in the sentence ("USPS found..."); blog, newsletter, Reddit, Quora also link it. Editors strip markers. No source = cut or `[NEED: ...]`.

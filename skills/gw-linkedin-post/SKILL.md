@@ -12,7 +12,7 @@ Platform rules: blueprints/linkedin.md; patterns: blueprints/swipe/linkedin.md. 
 ## Steps
 1. **Slot:** personal (2 a day) or company page (at least 1 a day, in Brennan's voice, a different angle from the same day's personal posts); Pulse is 1 a week on a BOFU keyword.
 2. **Idea:** industry mix per team/industry-mix.md (Nov 10: lead with general direct mail, roofing, HVAC, B2B; fencing a small share), the 75% value / 25% lead-gen mix, and blog cut-downs via `gw-blog-to-social`.
-3. **Keyword-led opening** (after the @Gorilla Works Marketing mention): what the post is about, in plain words.
+3. **Keyword-led opening:** what the post is about, in plain words. No @Gorilla Works Marketing self-tag on line 1, personal profile or company page (Brennan-verified, Dec 9 9:26 AM PT; blueprint). Tagging other companies stays as is.
 4. **Structure:** 1-3-1 (hook, 3 points, CTA), AIDA, or a numbered list with mini-headers; tag the awareness stage.
 5. **Proof:** an approved fact or a V/S stat with its ID (Real Great Roofing line exactly as approved).
 6. **Bar idea and one CTA:** the UTM /book-demo link for lead-gen, or a native ask ("Comment ROUTE").
