@@ -11,9 +11,6 @@ description: >-
 # GW fact check (no made-up facts)
 Brennan's rule (Nov 10 2026): nothing we publish may be invented, guessed, or "probably true". This runs on every piece, after drafting and again at the editor; `gw-qa-gate` fails anything without it.
 
-## Why
-AI drafts sound sure even when wrong: a made-up stat, a quote no one said, a feature we don't have, a changed USPS rule. One wrong claim costs more trust than ten good posts earn.
-
 ## 1. Build the claim table (writer)
 List every checkable claim, one row each: `| Claim (as written) | Type | Source (stat ID, URL, or file) | Status |`.
 Types: number or stat; quote; something a person, company, or video said; Gorilla Works fact (service, feature, result, offer, client); rule, law, or USPS fact; date, event, or "new" trend; tool or platform behavior; link.
@@ -21,7 +18,7 @@ Opinion and advice need no row, but advice can't rest on a claim that has none. 
 
 ## 2. Verify each row
 - **Numbers:** a V or S stat-log ID (`stat-sourcing-and-verification`). Never estimate, round, or "about" a number we don't have.
-- **Quotes:** word for word from the source, which you opened this session; under 20 words; credited.
+- **Quotes:** word for word from the source, which you opened this session; under 20 words; credited. Review quotes: copied Reviews + Maps URL, no screenshots; copy exactly (Dec 9, blueprint).
 - **"X says / a video shows":** the source actually says it (re-read the transcript or page). Video notes: only items moved from claims_to_verify to verified.
 - **Gorilla Works facts:** only what's in knowledge-base/00-source-of-truth.md or `gw-claims-guardrails`. No new results, clients, features, or offers.
 - **Rules, laws, USPS:** a primary source (usps.com, ftc.gov, pe.usps.com) checked this session.

@@ -26,7 +26,7 @@ Any broken `cold-email-copy` rule or format. Also:
 **Pass 2-4:** sweeps, panel, retry (blueprint): all 7+, avg 8+; note lowest; max 2 rewrites, then escalate.
 ## Final copy and handoff
 Write only the bare subject to **Edited Subject**; Edited Email Copy is only the plain text the prospect reads (no labels). Check **Test Arm** is a currently active offer (fix if wrong) and **Preview Text**. No fallback to Copywriter Subject. Re-read each row right before writing (queries lag writes a few seconds).
-1. **Outreach Email:** one Hunter usable address (Verified, valid, deliverable, `accept_all` false; per-check if present, else top-level; not disposable). None: failed (Editor Notes); keep copy.
+1. **Outreach Email:** one Hunter usable address (Evidence valid ≤6 mo or verifier-deliverable; accept_all false; judge Evidence; blueprint). None: failed (Editor Notes); keep copy.
 2. **Landing pages are built only after a reply.** Do not set the Ready trio on first edit. Never write landing-page output fields or Send; never mark Published, Building or Built; never rebuild a live page. (Existing Ready rows stay.)
 Writes one at a time, ~350 ms apart, then read back. **After a PASS only**, set Status = **Ready to Send** yourself, no Brennan review (only these go to Ember). Held/FAIL rows stay Editing. **Repair (GW Email Editor):** Editing rows with a same-day EDIT note: verify fields (incl. Edited Subject, Preview Text, Test Arm), then set Ready to Send. After it, never edit the row or Grok Bot's outcome fields (Status Sent/Positive Reply/Negative Reply/No Response, Email Cycle, Next Contact Date, Offers Sent, Test Arm, Last Email Sent; blueprint).
 ## Failed rows, steps, stalls

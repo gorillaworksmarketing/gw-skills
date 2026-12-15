@@ -12,10 +12,10 @@ description: >-
 Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 
 ## Scope
-**Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; metro-first in-state (Dec 3; blueprint); never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
-**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day, no carry-over. Every ZIP via `zip_discover.py`. No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
+**Focus:** only the named industry (Roofing), plus 12b 2-9 backfill (Fencing too, skip failed). **Order:** WA, AZ, OR, CA, then west-to-east; never skip ahead. 12b DBs only; if none: hold, flag, never write into Fencing. New DBs (v4.0): blueprint.
+**Daily + discovery (Brennan, Dec 4 3:59 PM PT):** 300/day. Every ZIP via `zip_discover.py`. No even pacing; never exceed the free Places cap; if 300 would go over, stop billed calls and report.
 
-**Dec 7–8 (blueprint):** 300 without exception; same-day catch-up on browser; ZIP Search Log 1×/day; city/state from the listing (searched-ZIP city only if Maps shows no location); reviews never blank on 30+; no duplicates; fencing skips TX/CO; own ZIP pointer; fencing cleanup Failed, never delete; ops, Hunter split, Maps stability.
+**Dec 7–15 (blueprint):** 300/day; ZIP log; listing City/State; reviews; no dups; fencing TX/CO skip; own ZIP pointer; cleanup Failed. Dec 9–15: no review screenshots, copy exactly; Hunter valid ≤6 mo = verified, extras Extra Email 1–9; judge by Hunter Evidence; location, pause, memory, crash, Maps, reboot, retry, social-URL ops.
 
 ## Pipeline
 1. **Find** one listing at a time. **Sources (Nov 25):** Google Maps and the company website only (forbidden sources: blueprint).
@@ -24,7 +24,7 @@ Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 3. **Qualify (Nov 25):** 30+ Maps reviews; fail only 29 or fewer or unknown (skip, no row). 
 4. **Prospect Page Code:** 12-char (blueprint), unique across 12b; collision: hold, report, never re-code; none on failed rows.
 5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". 30+ gate and blank-Reviews hold stay. Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
-5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull. Hunter only via Ember.
+5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull.
 Before discovery, check `EMBER_API_KEY` (env or secrets file); if unloaded, write `BLOCKED-ember-key.flag`, exit nonzero, report (never ask for a key); no discovery or browser fallback (blueprint).
 
 ## Failed, complete, brief

@@ -13,7 +13,7 @@ Brennan's rule (Nov 13, 2026): **use all of the free Google Places allowance eac
 Every path (Ember Places, signed-out browser, or both) gives the same complete record:
 - Business name, Google Place ID (dedupe on insert: snapshot + live), Maps listing URL, full address, city and state, service-area flag
 - Phone and website; rating and live review count
-- Reviews: every first-page review at create and enrich, no cap (Dec 4 4:11 PM PT; supersedes Dec 1), with screenshot proof
+- Reviews: every first-page review at create and enrich, no cap (Dec 4 4:11 PM PT; supersedes Dec 1)
 - Description (Google editorial or Maps), primary and other categories
 - Hours, business status, price level, photo count, attributes when shown
 - From the company website: every published email, extracted text, business LinkedIn and Facebook links
@@ -29,7 +29,7 @@ If a path misses a field, fill it from the other path or the site. A row is comp
 1. **Places first.** While `freeRemaining > 0`, use `POST /places/search` (up to 20 businesses = 1 credit; fields: blueprint). `GET /places/{placeId}` only when it adds a field and credits allow.
 2. Max value per credit: full pages of qualifying businesses (trade plus zip, >= 30 reviews). Search every ZIP, one at a time (`cold-email-lead-research`); never re-search an exhausted zip or variant.
 3. **Browser second:** signed-out Maps scrape only after `/places/status` shows `freeRemaining` is 0; log the reason. A missing `EMBER_API_KEY` is a blocker, not scrape permission.
-4. Browser use where Places can't do the job (review screenshots, missing fields, first-page review gaps) is not a fallback.
+4. Browser use where Places can't do the job (missing fields, first-page review gaps) is not a fallback.
 
 **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** at create and enrich, copy every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". Short set never Failed. Places API ≤5. 30+ gate and blank-Reviews hold stay. Never sign in.
 

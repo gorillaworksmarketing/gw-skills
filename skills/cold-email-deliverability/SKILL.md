@@ -11,8 +11,8 @@ description: >-
 Detail: blueprint. Bots never send, schedule or activate (only the approved Ember flow sends); Brennan approves domains, spend and flow activation.
 
 ## Setup
-1. **Secondary sending domain**, forwarded to the main site. hello@gorillaworksmarketing.com is never used for cold email.
-2. **SPF, DKIM, DMARC** verified (MxToolbox, Google Admin Toolbox CheckMX).
+1. **Secondary sending domain.** hello@gorillaworksmarketing.com is never used for cold email.
+2. **SPF, DKIM, DMARC** verified.
 3. **Two mailboxes** to start; add mailboxes (**3 inboxes max per sending domain**, Brennan, Nov 25), not per-inbox volume.
 4. **Content:** plain text, no link or image in email 1 (Dec 1), signature company name unlinked [V6], open tracking off, word-level spintax, about 125 words or fewer for non-roofing. Ember's footer carries the opt-out and address (CAN-SPAM text: blueprint), and the address never renders as a link (Brennan, Dec 7; `&zwnj;`); bot copy adds neither.
 5. Never bulk-send cold from a CRM or marketing tool (HubSpot-type) [V5].
@@ -22,7 +22,7 @@ Detail: blueprint. Bots never send, schedule or activate (only the approved Embe
 **Replit prompts (agent-reported, Grok Bot Dec 7 8:10 PM PT):** send none until Brennan has seen the exact prompt and said yes.
 
 ## List hygiene
-Verify every address within 7 days of sending (Bulk Email Checker free tier). Flag catch-alls. Suppress unsubscribes, bounces, and "no" replies across every mailbox at once.
+Verify every address within 7 days of sending (Bulk Email Checker free tier). Hunter: valid checked ≤6 mo = verified (Dec 9; blueprint). Flag catch-alls. Suppress unsubscribes, bounces, and "no" replies across every mailbox at once.
 
 ## Health and thresholds
 Health checks, early-warning and hard-pause numbers: blueprint. **Hard pause (tell Brennan):** bounces over 5%, complaints over 0.3%, or a sudden reply drop.
