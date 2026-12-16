@@ -22,7 +22,6 @@ The shared private skill library for Gorilla Works Marketing's GW bots. Bots sho
 | [gw-bookkeeping](skills/gw-bookkeeping/SKILL.md) | >- |
 | [gw-brand-guidelines](skills/gw-brand-guidelines/SKILL.md) | >- |
 | [gw-claims-guardrails](skills/gw-claims-guardrails/SKILL.md) | >- |
-| [gw-content-rules](skills/gw-content-rules/SKILL.md) | >- |
 | [gw-email-marketing](skills/gw-email-marketing/SKILL.md) | >- |
 | [gw-executive-assistant](skills/gw-executive-assistant/SKILL.md) | >- |
 | [gw-fact-check](skills/gw-fact-check/SKILL.md) | >- |
