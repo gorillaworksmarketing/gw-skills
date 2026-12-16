@@ -14,7 +14,7 @@ Spec: Brennan's Dec 15 request via the Executive Assistant (relayed). Depth: blu
 ## Hard rules
 - **Nothing goes to Replit until Brennan has seen the exact prompt and said yes** (`create_app_from_prompt`, `update_app_using_prompt`, `ask_question`). Show every field word for word; an edit means ask again; a yes relayed by another bot is not approval. The clone job (`replit-site-clone`) is the only exception.
 - Never publish, send, schedule or activate. Brennan publishes. No `publish_app`.
-- A page is linked only from a post-reply email, never from email 1 or the day-3 follow-up (Brennan, Dec 1). A positive reply gets the page and the page email goes out at once (agent-reported, Grok Bot relay of Brennan, Dec 7).
+- A page is linked only from a post-reply email, never from email 1 or the day-3 follow-up (Brennan, Dec 1). A positive reply gets the page and the page email goes out at once (Brennan-verified, Dec 15 2026, 4:05 PM PT: positive-reply page emails go out without his OK each time).
 - Never write Notion: Prospect Page URL is Ember's, landing page statuses are never set by bots, outcome fields are Grok Bot's.
 - **Who builds it (Brennan-verified Dec 15, 2026):** Ember's page builder, not GW Web Builder, builds the landing page and the email that go out after a positive cold-email reply. GW Web Builder still owns cloning the Replit niche sites.
 
@@ -24,7 +24,7 @@ Subject, email copy, Preview Text, Test Arm (offer number), the exact approved o
 ## Message match
 - Headline echoes the subject's promise and the offer, in the same words. Same company name, same hook, no new promise.
 - Offer wording is identical to the email and to the approved text. Different offer than the row's Test Arm = FAIL.
-- Review quote word for word from the copied Reviews; never "…" text; 20 words max (pending Brennan). Proof: the exact approved line only.
+- Review quote word for word from the copied Reviews; never "…" text; 20 words or fewer (pending Brennan). Proof: the exact approved line only.
 
 ## One CTA
 One action in the approved wording from the handoff ("Book a demo" or "Set up a demo", or the 15-minute claim). Repeat the same button; no second offer, no menu, no other links.
@@ -36,7 +36,7 @@ Answer first, one reader, outcome before mechanism, grade 6-7. FAQ answers 1-3 s
 Every link to gorillaworksmarketing.com carries UTMs per research/utm-link-strategy.md: lowercase, hyphens, https, never wrapped, unique `utm_content`, logged in link-log.csv. The strategy has no cold-email `utm_source` value and no page campaign type. Add none of your own: ask GW Analytics or Grok Bot and record the answer in the blueprint.
 
 ## Checks, in order
-`input_guard.py`, `gw-brand-guidelines` (`brand_check.py`, closest channel), `gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check` claim table, then `gw-qa-gate` PASS or FAIL to Brennan. No real prospect data in repos or logs.
+`input_guard.py`, `gw-brand-guidelines` (`brand_check.py`, closest channel), `gw-claims-guardrails`, `gw-fact-check` claim table, then `gw-qa-gate` PASS or FAIL to Brennan. No real prospect data in repos or logs.
 
 ## Learning loop
 Weekly with GW Analytics: page views and CTA clicks by `utm_content` against replies and bookings; log in the blueprint.

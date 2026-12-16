@@ -14,9 +14,9 @@ Why: one invented or misattributed number can sink trust in the brand and hand t
 1. **Collect the claim.** Write down the exact number, what it measures, and where you saw it (URL, pull date in PT).
 2. **Trace it to the original.** Weigh evidence in this order: official or government data, controlled studies, large vendor datasets (S-tier at best), then anecdotes. Follow citations back to the publisher that produced the data (USPS Household Mail Survey, USPS Postal Facts, ANA, Census, BLS), and open that page or PDF yourself. Competitor reports and blogs are leads, not sources.
 3. **Tier it.**
-   - **Tier 1 (verified):** you opened the primary source and the number matches. Usable.
-   - **Tier 2 (secondary):** a reputable outlet reports the number but the primary source can't be opened. Use it only with caution and say so.
-   - **Flagged:** the number comes from a competitor's own survey, or no original can be found. Drop it by default. If the idea is essential and the competitor really is the origin, name them in plain text only, with no link and no credit line.
+   - **Tier 1 (verified, V):** you opened the primary source and the number matches. Usable.
+   - **Tier 2 (secondary, S):** a reputable outlet reports the number but the primary source can't be opened. Use it only with caution and say so.
+   - **Flagged (F):** the number comes from a competitor's own survey, or no original can be found. Drop it by default. If the idea is essential and the competitor really is the origin, name them in plain text only, with no link and no credit line.
 4. **Log it in the stat bank** in the team's research location, using a citable ID so the claims-guardrail and QA skills can reference it:
    `| ID | Stat | Original source (name + URL) | Date verified (PT) | Tier |`
    Use V1, V2… for verified stats, S1… for secondary, and F1… for flagged. Never reuse or renumber an ID; retire one by marking it Retired. Keep the source on file even when the post won't name it.

@@ -22,4 +22,4 @@ Order: env, then the file, then the connector.
 3. Only if env, file, and connector all fail, report a Notion access failure with its cause to GW Skill Builder and Grok Bot. That report never asks Brennan for a key or says we lack one. Fix it yourself when you can. Report to Brennan only the outcome (for example, "Notion writes were delayed and are now fixed"), never a request for a key and never the phrase "we don't have a Notion API key".
 
 ## Same rule for every other connected service
-Before asking Brennan for any key, token, or login, check the environment, `/workspace/secrets/`, the vault, and the connectors. If access exists anywhere, use it. Ask him only for something that truly does not exist anywhere, and say that you checked.
+Before asking Brennan for any key, token, or login, check the environment, `/workspace/secrets/`, the vault, and the connectors. If access exists anywhere, use it. Never ask him for an API key, token or credential, and never tell him one is missing (Brennan, Nov 30, 5th time); if every route fails, report the cause to GW Skill Builder and Grok Bot and tell Brennan only the outcome.

@@ -18,7 +18,7 @@ Opinion and advice need no row, but advice can't rest on a claim that has none. 
 
 ## 2. Verify each row
 - **Numbers:** a V or S stat-log ID (`stat-sourcing-and-verification`). Never estimate, round, or "about" a number we don't have.
-- **Quotes:** word for word from the source, which you opened this session; under 20 words; credited. Review quotes: copied Reviews + Maps URL, no screenshots; copy exactly (Dec 9, blueprint).
+- **Quotes:** word for word from the source, which you opened this session; 20 words or fewer (pending Brennan); credited. Review quotes: copied Reviews + Maps URL, no screenshots; copy exactly (Dec 9, blueprint).
 - **"X says / a video shows":** the source actually says it (re-read the transcript or page). Video notes: only items moved from claims_to_verify to verified.
 - **Gorilla Works facts:** only what's in knowledge-base/00-source-of-truth.md or `gw-claims-guardrails`. No new results, clients, features, or offers.
 - **Rules, laws, USPS:** a primary source (usps.com, ftc.gov, pe.usps.com) checked this session.

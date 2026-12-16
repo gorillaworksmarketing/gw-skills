@@ -23,7 +23,7 @@ Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 3. **Qualify (Nov 25):** 30+ Maps reviews; fail only 29 or fewer or unknown (skip, no row). 
    **Limited view (Brennan-verified Dec 15, 2026):** When a Google Maps listing shows only a limited view, lead research may read the business's review count from Google Search. Copy the number exactly, the same as any review data.
 4. **Prospect Page Code:** 12-char (blueprint), unique across 12b; collision: hold, report, never re-code; none on failed rows.
-5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". 30+ gate and blank-Reviews hold stay. Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
+5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4):** every first-page review at create and enrich, no cap, never ending in "…" (full rule: `gw-google-places-budget`). Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
 5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull.
 Before discovery, check `EMBER_API_KEY` (env or secrets file); if unloaded, write `BLOCKED-ember-key.flag`, exit nonzero, report (never ask for a key); no discovery or browser fallback (blueprint).
 

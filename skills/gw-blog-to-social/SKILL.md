@@ -13,7 +13,7 @@ Sources: team/team-structure.md, blog/blog-rules.md (Syndication), blueprints/li
 1. Take a published URL from team/handoffs.md. Only use pieces that are live.
 2. Pull out the intro angle, the direct answer, one key insight, 3 highlights, and any stats with their stat-log IDs.
 3. Draft frameworks (not final copy):
-   - **LinkedIn:** 3 posts with different angles (via `gw-linkedin-post`); each stands alone and links the blog URL with UTM tags.
+   - **LinkedIn:** 3 posts with different angles (via `gw-linkedin-post`; company page only, within its 3 posts a week, Brennan-verified Dec 15); each stands alone and links the blog URL with UTM tags.
    - **X:** short posts and/or one thread (via `gw-x-post`); link the blog URL where it fits.
 4. Each cut-down must stand alone and be tailored to its platform: no identical text across platforms. Rebuild the hook for each (a specific fact, number, or story from the post), not a summary of the article.
 4b. Keep the industry mix (Nov 10: direct mail, roofing, HVAC, B2B lead; fencing small) across the week's cut-downs.

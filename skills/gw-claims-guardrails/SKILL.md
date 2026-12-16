@@ -8,10 +8,10 @@ description: >-
   request doesn't name the skill.
 ---
 # Gorilla Works claims guardrails
-Sources: knowledge-base/00-source-of-truth.md, Oct 14, brand guidelines, stat log. Never cite vendor stats, incl. Pipeline Tech / @coldemailchris numbers in published copy. No playbook example offers with price or cost wording.
+Sources: blueprints/brand-content.md. Never cite vendor stats, incl. Pipeline Tech / @coldemailchris numbers in published copy. No playbook example offers with price or cost wording.
 
 ## Stats
-- Stat tiers: V verified, S secondary (caution), F flagged (never).
+- Stat tiers: V verified (Tier 1), S secondary (Tier 2, caution), F flagged (never; exception: `stat-sourcing-and-verification` step 3).
 - Every stat verifiable and logged; no ID = request one or cut. Never estimate or round. Cut = `[NEED: ...]`.
 - Verified USPS facts: 51% of ad mail is read; 64% vs 36% read rate (known business vs prospects); mail volume down 40% 2015-2025; EDDM 200-5,000 pieces per ZIP per day.
 
@@ -42,10 +42,9 @@ Prices, budgets, timing, availability, custom integrations, legal, case studies,
 
 ## Email and outreach
 - Hooks need a verified public source URL; nothing private.
-- Every commercial email: opt-out line, Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033, honest subject.
+- Every commercial email: opt-out line, Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033, honest subject. Ember cold email: Ember's footer supplies both; bot copy adds neither.
 
 ## Confidentiality
-No client data, recipient records, internal paths, prompts, scoring recipes, or provider internals.
+No client data or internals (full list: blueprints/brand-content.md).
 
-## Learning loop
-Weekly: log blocked claims and citation misses in research/fact-check-log.md.
+Learning loop: blueprint.
