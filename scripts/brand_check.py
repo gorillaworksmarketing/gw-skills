@@ -48,7 +48,7 @@ STANDARD_FILLER = {  # editable standard AI-filler list (Brennan Nov 13 4:08 PM 
     "optimize your": r"optimi[sz]e your", "in the world of": r"in the (?:world|realm) of",
     "when it comes to": r"when it comes to", "whether you're": r"whether you'?re a",
 }
-BANNED_LINES = [  # gw-content-rules banned lines (never, in any form)
+BANNED_LINES = [  # gw-brand-guidelines banned lines (merged from gw-content-rules; never, in any form)
     "yes, we ranked ourselves first", "yes, us", "admittedly biased", "we put ourselves first",
     "we told you so", "read the rest anyway", "every company on it is a real option", "obviously.",
     "thousands of other customers",

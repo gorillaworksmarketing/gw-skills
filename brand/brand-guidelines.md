@@ -6,7 +6,7 @@ This is how every Gorilla Works email, blog post, social post, reply, newsletter
 
 ## 0. How to read this file
 
-**Precedence.** (1) Brennan's newest direct instruction. (2) Existing skill rules (`gw-content-rules`, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`, the channel skills, `blueprints/cold-email.md`). (3) This file. (4) The website. Where this file and an existing rule disagree, the existing rule wins and the conflict is listed in section 14.
+**Precedence.** (1) Brennan's newest direct instruction. (2) Existing skill rules (`gw-brand-guidelines` content rules, merged from `gw-content-rules` Dec 15 2026, `gw-claims-guardrails`, `gw-fact-check`, `gw-qa-gate`, the channel skills, `blueprints/cold-email.md`). (3) This file. (4) The website. Where this file and an existing rule disagree, the existing rule wins and the conflict is listed in section 14.
 
 **Source tags.** Every rule cites where it came from:
 - `[W:/path]` gorillaworksmarketing.com page, crawled Nov 13 2026 (195 sitemap URLs). `[CSS]` the site stylesheet `/assets/index-DV_5CB4K.css`.
@@ -31,12 +31,12 @@ Raw audit data: GW Skill Builder box, `/workspace/brand-audit/` (audit-findings.
 | Founder | Brennan Ursu, CEO | [W:/about], [W:/] |
 | One-sentence description | "Gorilla Works helps businesses plan relevant direct mail, connect it with a useful digital response and learn from the evidence available." | [SoT §1] |
 | Lead offer | Custom direct mail: a statistically selected audience, a mailer built for each recipient, a unique QR code on every piece, honest reporting | [W:/], [W:/custom-direct-mail] |
-| No list needed | "You don't need a mailing list. We build it with AI from 200+ data variables plus statistical modeling." | [S:gw-content-rules] |
+| No list needed | "You don't need a mailing list. We build it with AI from 200+ data variables plus statistical modeling." | [S:gw-brand-guidelines content rules] |
 | Philosophy | "growth should be earned, not bought" | [W:/about], [SoT §1] |
 | Brand line | "Bold. Direct. Effective. That is the Gorilla Works way." | [W:/about] |
 | Demo | Live platform walkthrough plus a strategy call, at gorillaworksmarketing.com/book-demo | [SoT §0.4], [W:/book-demo] |
 
-**Positioning rules** [S:gw-content-rules]: lead with custom direct mail; barely mention bulk, EDDM, or saturation; we are a strategy, data, and AI company that integrates with Google, Meta, and SEO, not a print shop. Cold email 1 sells the outcome (more jobs), not the deliverable [V7], [S:cold-email-copy].
+**Positioning rules** [S:gw-brand-guidelines content rules]: lead with custom direct mail; barely mention bulk, EDDM, or saturation; we are a strategy, data, and AI company that integrates with Google, Meta, and SEO, not a print shop. Cold email 1 sells the outcome (more jobs), not the deliverable [V7], [S:cold-email-copy].
 
 - Do: "We pick the homes most likely to hire you, then build a mailer for each one."
 - Don't: "We're a print shop with great postcard prices."
@@ -64,22 +64,22 @@ Every GW bot drops its default assistant persona before it writes or edits a sin
 | Adjective | What it means in a sentence | Source |
 |---|---|---|
 | **Bold** | Take a position. Superlatives, urgency, myth-busting, and calling out channel categories (Meta, Google, "agencies") are allowed. | [W:/about], [SoT §0A] |
-| **Direct** | Answer first. Short sentences. One reader ("you"). No throat-clearing. | [W:/about], [S:gw-content-rules] |
-| **Plain** | Client value before technical terms. No jargon. Stats in plain words. | [SoT §7], [S:gw-content-rules] coherence rule |
-| **Specific** | Concrete trades, streets, steps, and verified numbers. Pass the three-question gate. | [SoT §7], [S:gw-content-rules] |
+| **Direct** | Answer first. Short sentences. One reader ("you"). No throat-clearing. | [W:/about], [S:gw-brand-guidelines content rules] |
+| **Plain** | Client value before technical terms. No jargon. Stats in plain words. | [SoT §7], [S:gw-brand-guidelines content rules] coherence rule |
+| **Specific** | Concrete trades, streets, steps, and verified numbers. Pass the three-question gate. | [SoT §7], [S:gw-brand-guidelines content rules] |
 | **Confident** | State real features without hedging ("may", "where available"). Never guarantee results. | [SoT §0A], [S:gw-claims-guardrails] |
 | **Honest** | Tracked responses are not the same as caused results; estimates are labeled as estimates. | [W:/custom-direct-mail] "Tracked Is Not the Same as Caused.", [W:/] "Honest Measurement" |
 
 Supporting traits: owner-to-owner, analytical, blunt, earnest about helping [BVS], [S:gw-linkedin-editor]; humble and human in cold email [V7].
 
 ### 3.2 Voice rules (each with do and don't)
-1. **Authority, no hedging** [S:gw-content-rules].
+1. **Authority, no hedging** [S:gw-brand-guidelines content rules].
    - Do: "Mail your past customers first."
    - Don't: "It might be worth considering possibly mailing past customers."
-2. **Never report on ourselves from the outside** [S:gw-content-rules].
+2. **Never report on ourselves from the outside** [S:gw-brand-guidelines content rules].
    - Do: "We build the list for you."
    - Don't: "Their site says they build the list" / "Gorilla Works positions itself as..."
-3. **Three-question gate on every claim line** [S:gw-content-rules]: can the reader picture it, can we prove it, could a competitor say the same line? If a competitor could, make it ours or cut it.
+3. **Three-question gate on every claim line** [S:gw-brand-guidelines content rules]: can the reader picture it, can we prove it, could a competitor say the same line? If a competitor could, make it ours or cut it.
    - Do: "Each mailer carries its own QR code, so a scan ties to one home."
    - Don't: "We deliver results-driven marketing solutions."
 4. **Outcome before mechanism** [V7], [S:gw-lead-generation].
@@ -88,13 +88,13 @@ Supporting traits: owner-to-owner, analytical, blunt, earnest about helping [BVS
 5. **Problems the owner already names, in their words** [V7].
    - Do: "Your phone goes quiet between storms." (only if the source shows owners say it; the phrase itself is an open question, section 15)
    - Don't: invent a pain the niche never mentions.
-6. **One reader, varied rhythm, no adverbs** [S:gw-content-rules].
+6. **One reader, varied rhythm, no adverbs** [S:gw-brand-guidelines content rules].
    - Do: "You finished the roof. The neighbors watched for three days. Mail them."
    - Don't: "You have truly and genuinely completed the roof, and now it is incredibly important to really reach the neighbors."
 7. **Honest measurement** [W:/custom-direct-mail], [SoT §8].
    - Do: "A scan is a tracked response. Lift is an estimate."
    - Don't: "Every scan is a new customer."
-8. **Earnest, not salesy** [BVS caption 8], 75% value / 25% lead gen [S:gw-content-rules].
+8. **Earnest, not salesy** [BVS caption 8], 75% value / 25% lead gen [S:gw-brand-guidelines content rules].
    - Do: teach the tactic fully, then offer one soft CTA.
    - Don't: pitch in every line.
 
@@ -106,7 +106,7 @@ Use these freely. Product names keep their capitals.
 
 **Brand and product names** [W]: Gorilla Works Marketing; Gorilla Works; Custom Direct Mail (product name) / custom direct mail (in a sentence); Total Neighborhood Mail; Print Shop; AI Causal Analytics; Map Intel; Researcher; plan names Essentials, Growth, Authority, Enterprise (names only, never with a price).
 
-**Approved descriptions** [W:/], [S:gw-content-rules], [S:gw-claims-guardrails]: hyper-personalized; operator-led; white-glove; statistically selected audience; a mailer built for each recipient; unique QR code on every mailer; built with AI from 200+ data variables plus statistical modeling; no mailing list needed; design, print, mail, and track; tracked responses; estimated lift; USA-based designers with 10 years of experience.
+**Approved descriptions** [W:/], [S:gw-brand-guidelines content rules], [S:gw-claims-guardrails]: hyper-personalized; operator-led; white-glove; statistically selected audience; a mailer built for each recipient; unique QR code on every mailer; built with AI from 200+ data variables plus statistical modeling; no mailing list needed; design, print, mail, and track; tracked responses; estimated lift; USA-based designers with 10 years of experience.
 
 **Approved proof line** (exact, one client's result, no campaign details) [SoT §0.3], [S:gw-claims-guardrails]:
 `Real Great Roofing: "$90,000 in leads from just one mail drop."` (roofing cold email form [FS]); in other copy: Real Great Roofing reported "$90,000 in leads from just one mail drop."
@@ -140,7 +140,7 @@ Use these freely. Product names keep their capitals.
 
 Run `scripts/brand_check.py`; any hit fails the draft.
 
-### 5.1 Banned lines (never, in any form) [S:gw-content-rules], [S:gw-qa-gate]
+### 5.1 Banned lines (never, in any form) [S:gw-brand-guidelines content rules], [S:gw-qa-gate]
 "Yes, we ranked ourselves first", "Yes, us", "admittedly biased", "we put ourselves first", "we told you so", "read the rest anyway", "every company on it is a real option", "Obviously.", "thousands of other customers".
 
 ### 5.2 Banned claims and words (claims rules, full detail in `gw-claims-guardrails`)
@@ -168,7 +168,7 @@ Words: landscape (as in "digital landscape"), realm, navigate the, leverage, har
 Phrases: "in today's (fast-paced/digital) world", "here's the thing", "I'll be honest", "at the end of the day", "it's worth noting", "in conclusion", "furthermore", "moreover", sentence-initial "additionally", "rest assured", "look no further", "take it to the next level", "in the world of", "when it comes to", "whether you're a...", "optimize your".
 The list lives in `scripts/brand_check.py` (`BRENNAN_BANNED`, `STANDARD_FILLER`); edit both together.
 
-### 6.3 AI writing patterns (structural tells) [S:gw-content-rules], [S:gw-longform-editor], [S:gw-linkedin-editor]
+### 6.3 AI writing patterns (structural tells) [S:gw-brand-guidelines content rules], [S:gw-longform-editor], [S:gw-linkedin-editor]
 - Em dashes and en dashes in our own words (FAIL [S:gw-qa-gate check 5]). All 135 published blog posts have zero [W:/blog].
 - Contrast reveals ("it's not X, it's Y"); negation lists ("no X, no Y"); colon reveals and self-answered questions ("The result?").
 - Stock openers; wisdom-shaped closers; a summary line ending every section; uniform rhythm.
@@ -193,7 +193,7 @@ The list lives in `scripts/brand_check.py` (`BRENNAN_BANNED`, `STANDARD_FILLER`)
 
 ## 8. Formatting rules by channel
 
-All channels: no hashtags; no em dashes; one CTA at most; UTM on every gorillaworksmarketing.com link per research/utm-link-strategy.md and logged in research/link-log.csv [S:gw-content-rules]; industry mix per team/industry-mix.md (Nov 10: lead with general direct mail, roofing, HVAC, B2B; fencing a small share, blog max 3 a week; cold outreach roofing-first); 75% value / 25% lead gen; draft only, Brennan approves and posts or sends.
+All channels: no hashtags; no em dashes; one CTA at most; UTM on every gorillaworksmarketing.com link per research/utm-link-strategy.md and logged in research/link-log.csv [S:gw-brand-guidelines content rules]; industry mix per team/industry-mix.md (Nov 10: lead with general direct mail, roofing, HVAC, B2B; fencing a small share, blog max 3 a week; cold outreach roofing-first); 75% value / 25% lead gen; draft only, Brennan approves and posts or sends.
 
 | Channel | Format rules | Source |
 |---|---|---|
@@ -366,7 +366,7 @@ Still open:
 1. Logo do's and don'ts beyond "prefer the dark background" and "use in moderation": minimum size, clear space, recoloring, which file goes where, any light-background version (section 11.3).
 2. Can bots write "+" as "plus" ("200+ data variables" vs "200 plus")? (existing open question)
 3. Is "Your phone goes quiet between storms" approved phrasing? (existing open question)
-4. Ranked-list disclosure: none (rules) or disclose (older memory)? (existing open question in `gw-content-rules`)
+4. Ranked-list disclosure: none (rules) or disclose (older memory)? (closed Dec 15 2026: no disclosure line, per research/brennan-content-rules.md, Oct 14)
 5. Email visual format for non-roofing email (existing open question).
 6. Judge: confirm our reading of "separate check" (the editor's judge pass, never the writer grading itself) and whether you want a specific judge model.
 

@@ -11,7 +11,7 @@ Brennan's Oct 30 videos [V1-V7] (V1 Hormozi newsletter, V2 Hormozi reactivation,
 
 ## Rules on top of the sources (Brennan)
 - The sources are vendor training. **Never cite their stats in published content.** Every stat is S-tier in research/stat-log-pending.md (S-CE1 to S-CE12, S-LG1 to S-LG6).
-- Free tools only, no paid ads. Follow `gw-content-rules` and `gw-claims-guardrails`.
+- Free tools only, no paid ads. Follow `gw-brand-guidelines` and `gw-claims-guardrails`.
 - **Bots never send or post. Brennan approves every send.** Offers, guarantees, bonuses, scarcity, giveaways, and pricing changes need his approval.
 - Offers: **up to $500 off the first campaign**, plus the **four offer-test arms** below (approved Oct 30 for the first A/B test, wording exact). Proof: only approved points (Real Great Roofing exact quote "$90,000 in leads from just one mail drop"). No price or cost at all (no $0.78, "under $1", or stamp comparison; Nov 4, 2026).
 - **CAN-SPAM in every email:** honest subject, sender identified, a working opt-out line, and the postal address: **Gorilla Works Marketing, LLC, 13120 NE 85th St Unit 123, Kirkland, WA 98033**. Honor opt-outs at once.
@@ -27,7 +27,7 @@ Brennan's Oct 30 videos [V1-V7] (V1 Hormozi newsletter, V2 Hormozi reactivation,
 | Subject line | [T1][T3][CH] 2-4 words lowercase; [T4][T5] one word; [T24-26] odd, specific, longer | Default ultra-personal. Short and one-word styles are A/B challengers. **CURRENT (Brennan, Dec 2 ~5:20 PM PT, t553u):** company names are allowed; rotate the page/video-for-{company} patterns, lowercase except the company name; see the Email 1 section. This is a pointer, not a silent rewrite of the source history. |
 | CTA | [T1][T3][CH] interest; [T9] assumptive; [T24-26] "time over the next week or two?"; [V7] claim the free offer: reply yes, then book 15 min | **Roofing (CURRENT, Brennan via Grok Bot, Dec 1 4:11 PM PT):** a permission-ask CTA that asks for a reply (for example reply "yes" for the custom video and landing page). CTA wording is a test variable. The Nov 11 "See my page -> {{page_link}}" rule is superseded. Never a meeting ask, calendar link, or any link in email 1. Legacy default [V7] (Brennan Oct 30) is history. |
 | Front-end offer | [T12][T11][L15] sample postcard, list preview, teardown; [V4] 90-second video; [V7] tangible thing you'd normally charge for | **Brennan's four arms only** (Offer test section; superseded for roofing Nov 11 2026). Sample postcard, list preview, teardown, audit, and video are NOT approved. |
-| Mechanism in email 1 | gw-content-rules positioning (AI, 200+ variables); [V7] never name the deliverable | Email 1 sells the outcome ("more fence jobs"). AI, data, 200+ variables wait for the call or later touches. Roofing (Nov 11 2026): the email names the personal page; slot rules in the landing-page section (SUPERSEDED Dec 1 / Dec 2: current copy has no labeled slots). |
+| Mechanism in email 1 | gw-brand-guidelines positioning (AI, 200+ variables); [V7] never name the deliverable | Email 1 sells the outcome ("more fence jobs"). AI, data, 200+ variables wait for the call or later touches. Roofing (Nov 11 2026): the email names the personal page; slot rules in the landing-page section (SUPERSEDED Dec 1 / Dec 2: current copy has no labeled slots). |
 | Reading level | [L16] 3rd-5th grade; frameworks grade 6-8; [V7] 7th grade | Grade 6-7, fail over 7 (Brennan, Nov 13 4:08 PM PT), checked on every draft with scripts/brand_check.py. |
 | Speed to reply | [V7] within ~5 min, reply agent ok; [L20] minutes | **Brennan: within 2 minutes** of a positive reply. Auto-send only after he approves the reply agent (section below). |
 | Evergreen send | [V6] one email to the whole TAM every ~60 days, no follow-ups | Parked as a later test (Brennan decides). |
@@ -649,6 +649,7 @@ Note: A says "free spend", B says "off". Keep each exactly as Brennan wrote it u
 **Removed:** the earlier front-end offers (sample postcard, list preview, mail teardown, 90-second video) were never approved and are not used.
 
 ## Positive replies and the instant reply agent (PENDING Brennan's approval)
+**Dec 15 2026 (Brennan-verified, Dec 15 2026, 4:05 PM PT):** campaigns, flows and positive-reply page emails go out without his OK each time (Ember's page builder builds the post-reply page and email). The rest of this section stays pending where it covers other auto-send text.
 **Requirement (Brennan, Oct 30):** respond to every positive reply **within 2 minutes**, then follow up relentlessly until the call is booked [V7].
 **Until the agent is approved:** a bot drafts the reply within 2 minutes and alerts Brennan; Brennan sends. Bots never send unapproved.
 **Draft spec for Brennan to approve:**
@@ -713,6 +714,7 @@ New files keep arriving in cold-email/. At the start of each session, add each n
 - Brennan must supply the sending domain and confirm SMART targets and daily caps.
 - **Visual format** for the email: resolved for roofing Nov 11 2026 (Ember template, Brennan owns the HTML). Other trades: pending.
 - **Instant reply agent:** tool and allowed auto-send text need Brennan's approval (spec above).
+  - Dec 15 2026 (Brennan-verified, Dec 15 2026, 4:05 PM PT): positive-reply page emails go out without his OK each time.
 - Offer-test pacing: run all 4 arms at once (about 67 sending days at 60 a day) or 2 at a time, or add mailboxes.
 - What each arm delivers after the call (who builds the landing page or website page, the lead list, and how "up to $500 in free spend" is applied).
 - Whether "+" in arms A and B may be written as "plus" in prose.
@@ -802,3 +804,15 @@ This section overrides older cadence, open-tracking, volume-ramp, and source-lis
 - 2026-10-30: v2. Email only (LinkedIn touch removed per Brennan). Added canonical postal address, [CH]/[JC] sources, new conflict rows (links, length, breakup, stop-loss), account brief, triage order, metric tree. Copy depth moved to email-copy-frameworks.md. Editor split into `cold-email-editing`.
 - 2026-10-19: give-to-ask row updated to the owner mix rule (75% value / 25% lead gen).
 - 2026-10-15: v1 from training-1 to 13, 24 to 26, and team.md.
+
+## Consolidation moves (Dec 15 2026, word for word)
+Text moved out of skill bodies when duplicates were stated once (Brennan, Dec 15: consolidate, merge duplicates, never drop content). The live rule sits where each pointer says; this is the original wording.
+- From `cold-email-deliverability` (C1/D15 deliv), word for word: **Replit prompts (Grok Bot, Dec 7):** send none until Brennan has seen the exact prompt and said yes.
+- From `cold-email-deliverability` (D8), word for word: A domain's Google authorization holds ONE mailbox set; a different set (`POST /sending review_authorization`) REPLACES it (production blocked). Always send EVERY mailbox on the domain, existing plus new; redo test and activation after any change. `grokMailboxApprovalDomains`: `api-access-guide`.
+- From `cold-email-lead-research` (D12), word for word: **Reviews (Dec 4 4:11 PM PT; supersedes Dec 1 up-to-10):** create+enrich, every first-page review, any stars, no filter, no cap; no "See more reviews" or paging; expand each card in place; never end in "…". 30+ gate and blank-Reviews hold stay.
+
+## Superseded wording (Dec 15 2026 consolidation)
+Contradictions settled from Brennan's rules or newer dated rules. Old wording kept for the record; do not apply it.
+- `cold-email-deliverability` (C3 deliv) was: Bots never send, schedule or activate; Brennan approves domains, spend, flow activation. → superseded by Brennan-verified, Dec 15 2026, 4:05 PM PT
+- `cold-email-copy` (C13 cec) was: max 20 words (pending) → superseded by uniform wording
+- `cold-email-deliverability` (C17) was: Verify every address within 7 days of sending (free tier). Hunter: valid checked ≤6 mo = verified (Dec 9; blueprint). → superseded by Brennan's Dec 9 rule
