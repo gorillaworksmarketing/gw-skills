@@ -3,7 +3,7 @@
 # Expected: s1, s2, s4, s5, s6, and made-up company-name subjects pass (exit 0);
 # s3, s7, s8, s1-bad-subject, labeled-body cases, and bad pattern/casing subjects fail (exit 1).
 # input_guard: brief allow (0), web injection block (2), off-topic review (1).
-# Cold-email: --subject is Copywriter Subject / Edited Subject; --company keeps the name's capitalization
+# Cold-email: --subject is the Ember template subject (legacy Notion fields: Copywriter Subject / Edited Subject); --company keeps the name's capitalization
 # and exempts a banned word inside the name. Tests use made-up names only (e.g. Discount Example Roofing).
 cd "$(dirname "$0")"; B=../brand_check.py; G=../input_guard.py; ok=1
 t(){ "$@" >/dev/null; echo $?; }

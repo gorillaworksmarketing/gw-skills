@@ -5,7 +5,7 @@ Usage:
   python3 scripts/brand_check.py --channel blog --file draft.md [--draft]
   python3 scripts/brand_check.py --channel cold-email --subject "built a page for Discount Example Roofing" --company "Discount Example Roofing" --file draft.txt
   echo "text" | python3 scripts/brand_check.py --channel linkedin
-Channels: cold-email (subject from --subject / Copywriter Subject or Edited Subject, with optional --company; the body is unlabeled plain text, with no Label: slot lines), email, newsletter, blog,
+Channels: cold-email (subject from --subject / the Ember template subject (legacy Notion fields: Copywriter Subject or Edited Subject), with optional --company; the body is unlabeled plain text, with no Label: slot lines), email, newsletter, blog,
 longform, linkedin, facebook, x, x-reply, reddit, quora, gbp.
 --draft: the text is a writer handoff, so every flagged number must carry an
 inline citation marker ([S:ID], [src: URL], [fact: GW-...]) or a URL.
@@ -155,7 +155,7 @@ def subject_issues(subject, company=None):
     """Dec 2 ~5:20 PT subject rule: page/video-for-{company} patterns; lowercase except the company name."""
     issues = []
     if subject is None or not str(subject).strip():
-        return [("", "subject property is empty; write a page/video-for-{company} subject to Copywriter Subject or Edited Subject")]
+        return [("", "subject property is empty; write a page/video-for-{company} subject to the Ember template subject")]
     opts = spin_options(str(subject))
     multi = len(opts) > 1
     for opt in opts:
@@ -360,7 +360,7 @@ def main():
     ap.add_argument("--channel", required=True, choices=CHANNELS)
     ap.add_argument("--file"); ap.add_argument("--text")
     ap.add_argument("--draft", action="store_true", help="writer handoff: require [S:ID]/[src:]/[fact:] markers")
-    ap.add_argument("--subject", help="cold-email: Copywriter Subject or Edited Subject value; not a Subject: line in the copy body")
+    ap.add_argument("--subject", help="cold-email: the Ember template subject value (legacy Notion fields: Copywriter Subject or Edited Subject); not a Subject: line in the copy body")
     ap.add_argument("--preview", help="cold-email: Preview Text property value (bare preview text, no labels; empty fails)")
     ap.add_argument("--company", help="cold-email: company name for the subject pattern (keeps its capitalization; banned words inside the name are exempt)")
     a = ap.parse_args()
