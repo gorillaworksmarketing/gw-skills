@@ -42,7 +42,7 @@ The shared private skill library for Gorilla Works Marketing's GW bots. Bots sho
 | [never-ask-for-connected-credentials](skills/never-ask-for-connected-credentials/SKILL.md) | >- |
 | [notion-shared-rate-limit](skills/notion-shared-rate-limit/SKILL.md) | >- |
 | [reddit-comment](skills/reddit-comment/SKILL.md) | >- |
-| [replit-site-clone](skills/replit-site-clone/SKILL.md) | >- |
+| [replit-site-clone](skills/replit-site-clone/SKILL.md) | Use whenever Brennan gives GW Web Builder (or any bot) a new domain for a Replit niche site, or asks to clone, remix, copy or relaunch one of his sites (mailforfencing.com, mailforroofers.com, mailroofers.com, fencingmailpros.com, fencingmailers.com): copy the most recently built site with create_app_from_prompt and sourceReplId, rewrite every piece of text so it is original, keep blog infrastructure without replicating live blog posts, reconnect integrations, make sure the Ember proxy with the broad prospect-811 rule is built in, check blog auto-publish, sitemap, robots and canonicals, have GW Blog Editor verify brand guidelines/colors/claims/sentences before pinging Brennan to publish, and ping the GW Blog bots to post 2 industry blogs/week. Use it even if the request just says \"set up the new site\". |
 | [social-platform-research-brief](skills/social-platform-research-brief/SKILL.md) | >- |
 | [social-reply](skills/social-reply/SKILL.md) | >- |
 | [stat-sourcing-and-verification](skills/stat-sourcing-and-verification/SKILL.md) | >- |

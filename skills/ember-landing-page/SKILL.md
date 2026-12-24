@@ -19,7 +19,7 @@ Spec: Brennan's Dec 15 request via the Executive Assistant (relayed). Depth: blu
 - **Who builds it (Brennan-verified Dec 15, 2026):** Ember's page builder, not GW Web Builder, builds the landing page and the email that go out after a positive cold-email reply. GW Web Builder still owns cloning the Replit niche sites.
 
 ## Inputs (GW Email Copywriter handoff)
-Subject, email copy, Preview Text, Test Arm (offer number), the exact approved offer wording from Ember's Offers & Proof, one verified hook with its source URL, approved proof only, industry, state. Check the 12b registry (`api-access-guide`): template MISSING means hold. Anything missing: hold and name it to the copywriter. Never fill a gap.
+The Ember template's subject, copy and preview text (Ember writes each email at send time from its templates, not from per-lead Notion copy; Brennan, Dec 16), Test Arm (offer number), the exact approved offer wording from Ember's Offers & Proof, one verified hook with its source URL, approved proof only, industry, state. Check the 12b registry (`api-access-guide`): template MISSING means hold. Anything missing: hold and name it to the copywriter. Never fill a gap.
 
 ## Message match
 - Headline echoes the subject's promise and the offer, in the same words. Same company name, same hook, no new promise.

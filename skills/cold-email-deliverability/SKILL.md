@@ -18,7 +18,7 @@ Detail: blueprint. Ember campaigns, flows and positive-reply page emails go out 
 5. Never bulk-send cold from a CRM/marketing tool [V5].
 
 ## Volume and sending
-21-day warm-up only. Ramp per inbox (Grok Bot, Dec 7): 8/day, 13 from Dec 14, 16 from Dec 21; 16 is the ceiling until Brennan changes it. Google inboxes only for new buys; warm reserve behind each live inbox; never the main domain. Each Ember flow = one state + one offer (Test Arm = N; blueprint). Send Mon–Fri 8 AM–4 PM, state's flow time zone (e.g. ID America/Boise; was 8–5). Inbox rotation: 2 min apart in a round, random 14–33 min between rounds and per inbox (blueprint); Brennan adds/removes inboxes. Cadence: email 1, threaded day-3 follow-up if no reply. Negative reply, unsubscribe, bounce: removed, Negative Reply, suppressed forever. No-responders: every 45 days, 3 cycles, 90 days off, repeat. Editor sets Ready to Send, never Send. Outcome fields: Grok Bot writes Notion.
+21-day warm-up only. Ramp per inbox (Grok Bot, Dec 7): 8/day, 13 from Dec 14, 16 from Dec 21; 16 is the ceiling until Brennan changes it. Google inboxes only for new buys; warm reserve behind each live inbox; never the main domain. Ember flows are all-states offer-arm flows fed by the Master List (Dec 16; was one state + one offer, Test Arm = N; blueprint). Send Mon–Fri 8 AM–4 PM, state's flow time zone (e.g. ID America/Boise; was 8–5). Inbox rotation: 2 min apart in a round, random 14–33 min between rounds and per inbox (blueprint); Brennan adds/removes inboxes. Cadence: email 1, threaded day-3 follow-up if no reply. Negative reply, unsubscribe, bounce: removed, Negative Reply, suppressed forever. No-responders: every 45 days, 3 cycles, 90 days off, repeat. Ready to Send follows the team's own review checks (Dec 16); never set Send. An Ember flow needs only Status = Ready to Send plus an Outreach Email. Outcome fields: Grok Bot writes Notion.
 **Replit prompts:** `api-access-guide` (exact-prompt approval; clone exception).
 
 ## List hygiene
@@ -33,6 +33,6 @@ Health checks, early-warning numbers: blueprint. **Hard pause (tell Brennan):** 
 One mailbox set per domain authorization (a different set replaces it; production blocked): always send EVERY mailbox; rules: `api-access-guide` (Ember mailboxes).
 
 ## Sending gate (Grok Bot, Dec 14; blueprint)
-4 live mailboxes sent nothing: the gate accepted only InboxKit "healthy"; it now also accepts "inactive"/"low_activity" if sent_7d ≥ 20 and bounces ≤ 2%. The delivery worker stalled (a tick held the global lock >10 min); now a 90 s tick budget, spacing checked first. `GET /sending` exposes `gatePassed`, `gateFailures`, `lastDeliveryWorkerTickAt`.
+Gate and worker detail: blueprint. `GET /sending` exposes `gatePassed`, `gateFailures`, `lastDeliveryWorkerTickAt`.
 **Daily check:** `sentToday` 0 while `pendingNewQueued` = cap: read `gateFailures` and `lastDeliveryWorkerTickAt` first; tick >~5 min old = worker stalled. Follow-up-first deferring new Email 1s (due follow-ups exceed daily caps) is expected, not a fault.
 

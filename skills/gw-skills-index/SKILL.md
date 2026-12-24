@@ -28,13 +28,13 @@ Research: `social-platform-research-brief`, `community-mapping`, `competitor-con
 Detail: blueprints/skills-index.md.
 
 ## Cold email
-`cold-email-lead-research`: Lead Research. Account briefs, verified hooks, CRM. `cold-email-copy`: Email Copywriter. Cold emails, follow-ups, objection replies (email only). `cold-email-editing`: Email Editor. Hard fails, Seven Sweeps, scoring, PASS/FAIL. `cold-email-deliverability`: Email Editor, Grok Bot. Domain, warm-up, stop-loss. `gw-email-marketing`: Email Copywriter/Editor. Welcome, nurture, re-engagement, client emails. `hunter-notion-save-recovery`: Grok Bot. Held Hunter-to-Notion saves. `gw-google-places-budget`: Lead Research; free Places allowance first, never over. Guide v3.22 §0 contract: blueprints/skills-index.md.
+`cold-email-lead-research`: Lead Research. Account briefs, verified hooks, CRM. `cold-email-copy`: Email Copywriter. Ember templates (subject, body, preview, merge slots), follow-ups, objection replies (email only); Ember writes each email at send time. `cold-email-editing`: Email Editor. Reviews Ember templates and send-time samples: hard fails, Seven Sweeps, scoring, PASS/FAIL. `cold-email-deliverability`: Email Editor, Grok Bot. Domain, warm-up, stop-loss. `gw-email-marketing`: Email Copywriter/Editor. Welcome, nurture, re-engagement, client emails. `hunter-notion-save-recovery`: Grok Bot. Held Hunter-to-Notion saves. `gw-google-places-budget`: Lead Research; free Places allowance first, never over. Guide v3.22 §0 contract: blueprints/skills-index.md.
 
 ## Web (GW Web Builder)
-`replit-site-clone`: clone Brennan's newest Replit niche site onto a new domain with original text (no prompt approval; he publishes). `ember-landing-page`: custom page matching an Ember email (he approves the Replit prompt). Post-reply page and email: Ember's page builder (Brennan-verified Dec 15, 2026). Also uses and map: blueprints/skills-index.md.
+`replit-site-clone`: clone Brennan's newest Replit niche site (blueprint). `ember-landing-page`: custom page matching an Ember email (blueprint). Post-reply page and email: Ember's page builder (Dec 15). Also uses and map: blueprints/skills-index.md.
 
 ## Finance
-`gw-bookkeeping`: receipts, close, 1099s, categories.
+`gw-bookkeeping`: receipts, close, 1099s.
 
 ## Operations
-`gw-executive-assistant`: ops tasks; never finance.
+`gw-executive-assistant`: ops tasks.

@@ -2,7 +2,7 @@
 name: gw-linkedin-editor
 description: >-
   Use when turning a LinkedIn framework or draft into the final Gorilla Works
-  post for Brennan's profile or the company page, with keyword-led hook, line breaks, bar, CTA, humanizer pass, and QA. This is GW Social
+  post for the company page only (no personal-profile posts), with keyword-led hook, line breaks, bar, CTA, humanizer pass, and QA. This is GW Social
   Editor's (fbaef014-a2d0-4dc1-820c-12fa3f64155b) LinkedIn skill. Use it even if
   the request doesn't name the skill.
 ---

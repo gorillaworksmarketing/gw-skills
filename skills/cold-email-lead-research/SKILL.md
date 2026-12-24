@@ -23,12 +23,12 @@ Detail: blueprints/cold-email.md. Never invent, guess, pay to enrich or send.
 3. **Qualify (Nov 25):** 30+ Maps reviews; fail only 29 or fewer or unknown (skip, no row). 
    **Limited view (Brennan-verified Dec 15, 2026):** When a Google Maps listing shows only a limited view, lead research may read the business's review count from Google Search. Copy the number exactly, the same as any review data.
 4. **Prospect Page Code:** 12-char (blueprint), unique across 12b; collision: hold, report, never re-code; none on failed rows.
-5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4):** every first-page review at create and enrich, no cap, never ending in "…" (full rule: `gw-google-places-budget`). Maps Address/City/State. No Ready for Summary with Reviews blank; prior-day backfill before new creates.
+5. **Research, then create:** finish required fields, then one `POST /pages` with every field. **Reviews (Dec 4):** every first-page review at create and enrich, no cap, never ending in "…" (full rule: `gw-google-places-budget`). Maps Address/City/State. No Ready for Summary with Reviews blank (a research check, not a copy step); prior-day backfill before new creates.
 5b. **Qualify before enrich:** 30+ reviews, industry, and brief/hooks (or HOLD) before Hunter; never name-based Email Finder; never delete a row to clean a pull.
 Before discovery, check `EMBER_API_KEY` (env or secrets file); if unloaded, write `BLOCKED-ember-key.flag`, exit nonzero, report (never ask for a key); no discovery or browser fallback (blueprint).
 
 ## Failed, complete, brief
 **Failed check:** Failed / Failed - Website / Bad match / Drop; unusable Hunter; active HOLD/FAIL (blueprint); stale NQR: recopy; 29 or fewer reviews (backfill Failed, "review count 29 or fewer"). Never work them; report why. **Website won't load (Dec 4 4:12 PM PT; supersedes 4:10):** Website Retry, not Failed first; one retry after ≥1 day (1–2 days; cap 1 in code); then Email Lookup or Failed - Website. **Duplicates:** keep the most complete (blueprint); others Drop, never delete.
 **Complete every step:** dedupe first, then every pipeline field; missing fields to their owner; a failure fails the row and stops.
-**Handoff (Dec 7):** Maps, Hunter (Ember), copywriter, then editor, who alone sets Ready to Send. Never edit a row after it or Grok Bot's outcome fields (blueprint).
+**Handoff (Dec 7; updated for Brennan's Dec 16 send-time rule):** Maps, Hunter (Ember), the team's own review checks, then Ready to Send. Ember writes the email at send time from its templates; no per-lead Notion copy. Never edit a row after it or Grok Bot's outcome fields (blueprint).
 **Account brief:** 3 layers, hooks, angle (blueprint). Facts only, no guesses; conflicting [U]. **No hook: HOLD.**

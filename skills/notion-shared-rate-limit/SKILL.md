@@ -19,7 +19,7 @@ Every Gorilla Works bot and Ember share the Replit Marketing Integration and one
 5. **Keep the Notion MCP off large Cold Leads scans.** MCP: small filtered lookups only. Run start (incl. detached/routine) key loading, order and all-fail reporting: `never-ask-for-connected-credentials`. When the key is available (env or file), use filtered REST through this limiter; `user-Notion` is only the fallback (core pull first, defer the rest and report; SQL/rows can hit `usage_limit_reached`). Plan-limit, write-first, large-scan deferral: blueprint.
 6. **Log request counts.** Each run, record reads vs writes and 429s.
 7. **Select options (Grok Bot, tested Dec 7):** the API can't rename select/multi-select options (PATCH with a new name returns 200, changes nothing). A schema PATCH listing only some options deletes the rest and changes option ids: always GET the full option list and send all of it back. Rename: Brennan in the Notion app, or a bot rewrites rows to a new option and the old one is deleted in the app later (blueprint).
-8. **Query lag (GW Email Editor):** query results lag writes by a few seconds; re-read each row right before writing to it.
+8. **Query lag (Notion writes, incl. send-time template and Status writes):** query results lag writes by a few seconds; re-read each row right before writing to it.
 
 ## Never
 - Skip the shared token bucket, or fire a tight parallel burst that ignores 429s to go faster.

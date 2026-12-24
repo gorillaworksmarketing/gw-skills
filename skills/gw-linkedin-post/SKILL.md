@@ -1,8 +1,8 @@
 ---
 name: gw-linkedin-post
 description: >-
-  Use to draft the framework for a Gorilla Works LinkedIn post (Brennan's
-  personal profile or the company page) or Pulse article (angle, keyword-led
+  Use to draft the framework for a Gorilla Works LinkedIn post (company page
+  only; no personal-profile posts) or Pulse article (angle, keyword-led
   hook, 1-3-1 structure, proof, stat IDs) for the GW LinkedIn editor to finish.
   Use it even if the request doesn't name the skill.
 ---

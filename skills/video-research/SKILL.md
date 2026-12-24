@@ -2,7 +2,7 @@
 name: video-research
 description: >-
   Use when a Gorilla Works Semrush blog keyword needs information gain from
-  YouTube, TikTok, or Instagram; when someone pastes a video link to transcribe;
+  YouTube, TikTok, or Instagram (research only; no Instagram posting); when someone pastes a video link to transcribe;
   or when building the fencing, roofing, HVAC, or direct mail video-notes
   library. Use it even if 'transcribe' is never said.
 ---
@@ -10,7 +10,7 @@ description: >-
 Transcripts are source material, never the post. Toolkit: store `tools/video-research/` (RUN.md; library/). Depth: blueprints/blog.md.
 
 ## Inputs
-A Semrush keyword from `blog-keyword-research`, pasted YouTube, TikTok or Instagram links, or a niche (team/industry-mix.md). Topic-source rules (Semrush only; Brennan, Nov 24): `blog-keyword-research`. This research is a main brief input, not an add-on. Do not take topics from PAA or Google Trends.
+A Semrush keyword from `blog-keyword-research`, pasted YouTube, TikTok or Instagram links, or a niche (team/industry-mix.md). Instagram is a research source only; Gorilla Works does not post on Instagram (Brennan, Oct 14, 2026). Topic-source rules (Semrush only; Brennan, Nov 24): `blog-keyword-research`. This research is a main brief input, not an add-on. Do not take topics from PAA or Google Trends.
 
 ## Steps (detail: blueprints/blog.md)
 1. **Library first:** `library_search.py "<keyword>" --niche <n>`. 3+ relevant notes: go to step 5 (any length; views and age still apply).
